@@ -18,7 +18,7 @@ import lombok.NoArgsConstructor;
 public class OrderItemsDTO {
 	
 	private Integer bookId;
-	private String bookName;
+	private String bookTitle;
 	private Double bookPrice;
 	private Integer quantity;
 	

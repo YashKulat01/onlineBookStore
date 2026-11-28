@@ -31,7 +31,7 @@ public class OrderItems {
 	
 	private Integer quantity;
 	private Double price;
-	private String bookName;
+	private String bookTitle;
 	
 	@ManyToOne
 	@JoinColumn(name = "book_id")
