@@ -6,6 +6,7 @@ import java.util.List;
 
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import com.book_next.dtos.OrderDTO;
 import com.book_next.entities.Cart;
@@ -20,6 +21,7 @@ import com.book_next.repositories.OrderRepository;
 import com.book_next.repositories.UserRepository;
 import com.book_next.services.OrderService;
 
+@Service
 public class OrderServiceImpl implements OrderService{
 
 	@Autowired
