@@ -27,7 +27,7 @@ import org.springframework.web.bind.annotation.PutMapping;
  */
 
 @RestController
-@RequestMapping
+@RequestMapping("/orders")
 public class OrderController {
 	
 	@Autowired
@@ -39,8 +39,8 @@ public class OrderController {
 	}
 	
 	@GetMapping("/get_orders/{user_id}")
-	public ResponseEntity<List<OrderDTO>> getOrderByUser(@PathVariable Integer uesr_id){
-		return ResponseEntity.ok(orderService.getOrderByUser(uesr_id));
+	public ResponseEntity<List<OrderDTO>> getOrderByUser(@PathVariable Integer user_id){
+		return ResponseEntity.ok(orderService.getOrderByUser(user_id));
 	}
 	
 	@GetMapping("/get_order/{order_id}")
@@ -69,8 +69,8 @@ public class OrderController {
 	}
 	
 	@GetMapping("/by_status/{status}")
-	public ResponseEntity<List<OrderDTO>> getOrdersByStatus(@PathVariable OrderStatus orderStatus) {
-		return ResponseEntity.ok(orderService.getOrdersByStatus(orderStatus));
+	public ResponseEntity<List<OrderDTO>> getOrdersByStatus(@PathVariable OrderStatus status) {
+		return ResponseEntity.ok(orderService.getOrdersByStatus(status));
 	}
 	
 	@GetMapping("/get_all")
