@@ -1,9 +1,9 @@
 
 .category-sidebar {
-  width: 250px;
-  min-width: 220px;
+  width: 100%;
+  min-width: 0;
 
-  padding: 20px 16px;
+  padding: 18px 14px;
 
   background: #ffffff;
 
@@ -16,8 +16,8 @@
   box-sizing: border-box;
 }
 
-.sidebar-heading h3 {
-  margin: 0 0 16px;
+.sidebar-heading h2 {
+  margin: 0 0 14px;
 
   font-size: 17px;
   font-weight: 700;
@@ -37,6 +37,13 @@
   font-size: 13px;
   font-weight: 700;
 
+  color: #263d39;
+}
+
+.filter-section h4 {
+  margin: 2px 0 4px;
+  font-size: 13px;
+  font-weight: 700;
   color: #263d39;
 }
 

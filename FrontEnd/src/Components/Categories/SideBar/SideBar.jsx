@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import "./Sidebar.css";
+import "./SideBar.css";
 
 const categories = [
   "Fiction",
