@@ -88,3 +88,64 @@
     font-size: 11px;
     font-weight: 700;
 }
+
+.featured-card {
+    overflow: hidden;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 8px 22px rgba(20, 48, 40, 0.06);
+}
+
+.featured-cover {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 196px;
+    background: #f4f7f5;
+}
+
+.featured-cover img {
+    width: 108px;
+    height: 158px;
+    object-fit: cover;
+    border-radius: 4px;
+    box-shadow: 0 10px 18px rgba(28, 46, 41, 0.18);
+}
+
+.featured-body {
+    padding: 12px 14px 14px;
+}
+
+.featured-body h3 {
+    margin: 0 0 3px;
+    overflow: hidden;
+    color: #1d312c;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.featured-body p {
+    margin: 0 0 10px;
+    color: #8a9691;
+    font-size: 12px;
+}
+
+.featured-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.featured-price {
+    color: #0e7a56;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.featured-rating {
+    color: #e0a106;
+    font-size: 12px;
+    font-weight: 700;
+}

@@ -1,21 +1,12 @@
-import React from 'react'
-
-import './Home.css'
 import HomeBanner from '../../Components/Home/HomeBanner/HomeBanner'
 import HomeCard from '../../Components/Home/HomeCardCont/HomeCardCont'
+import './Home.css'
 
 export default function Home() {
     return (
-        <>
-            {/* Banner Section */}
-            <div>
-                <HomeBanner />
-            </div>
-
-            {/* Card Section */}
-            <div className='cardSection'>
-                <HomeCard />
-            </div>
-        </>
+        <main className="home-page">
+            <HomeBanner />
+            <HomeCard />
+        </main>
     )
 }

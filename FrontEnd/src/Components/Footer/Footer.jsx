@@ -13,7 +13,7 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="footer-main">
         <div className="footer-brand">
-          <a className="footer-logo" href="#" aria-label="Book Next home">
+          <a className="footer-logo" href="#" aria-label="BookNest home">
             <svg
               aria-hidden="true"
               viewBox="0 0 24 24"
@@ -28,7 +28,7 @@ export default function Footer() {
               <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z" />
               <path d="M4 5.5v16M8 7h8M8 11h8" />
             </svg>
-            <span>Book <span className="brand-accent">Next</span></span>
+            <span>BookNest</span>
           </a>
           <p>
             Find your next great read and make room for a new favorite.
@@ -79,7 +79,7 @@ export default function Footer() {
       </div>
 
       <div className="footer-bottom">
-        <p>© {new Date().getFullYear()} Book Next. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} BookNest. All rights reserved.</p>
         <div className="footer-legal">
           <a href="#">Privacy policy</a>
           <a href="#">Terms of service</a>

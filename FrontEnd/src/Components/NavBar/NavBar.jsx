@@ -1,49 +1,51 @@
-import React from 'react'
+import { Link, NavLink } from 'react-router-dom'
 import './NavBar.css'
-import { Link } from 'react-router-dom'
 
 export default function NavBar() {
     return (
-        <>
-            <nav class="navbar navbar-expand-lg navbar-dark bg-success">
-                <div class="container-fluid">
-                    <div className="logo">
-                        <svg aria-hidden="true" viewBox="0 0 24 24" width="26"
-                            height="26" fill="none" stroke="currentColor"
-                            strokeWidth="1.8" strokeLinecap="round"
-                            strokeLinejoin="round">
-                            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z" />
-                            <path d="M4 5.5v16M8 7h8M8 11h8" />
+        <header className="site-header">
+            <div className="header-top">
+                <div className="header-inner">
+                    <Link to="/" className="brand" aria-label="BookNest home">
+                        <span className="brand-mark" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z" />
+                                <path d="M4 5.5v16M8 7h8M8 11h6" />
+                            </svg>
+                        </span>
+                        BookNest
+                    </Link>
+
+                    <form className="header-search" role="search" onSubmit={(event) => event.preventDefault()}>
+                        <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                            <circle cx="11" cy="11" r="7" />
+                            <path d="M20 20l-3.5-3.5" />
                         </svg>
-                    </div>
+                        <input type="search" placeholder="Search for books, authors, genres..." aria-label="Search for books, authors, genres" />
+                    </form>
 
-                    <a class="navbar-brand" href="#">Book Next</a>
-                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                        <span class="navbar-toggler-icon"></span>
-                    </button>
-
-                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                            <li class="nav-item">
-                                <Link class="nav-link active" aria-current="page" to="/">Home</Link>
-                            </li>
-                            <li class="nav-item">
-                                <Link class="nav-link active" to="/about">About</Link>
-                            </li>
-                            <li class="nav-item">
-                                <Link class="nav-link active" to="/contact">Contact</Link>
-                            </li>
-                            <li class="nav-item">
-                                <Link class="nav-link active" to="/categories">Categories</Link>
-                            </li>
-                        </ul>
-                        <form class="d-flex">
-                            <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
-                            <button class="btn btn-outline-success" type="submit">Search</button>
-                        </form>
+                    <div className="header-actions">
+                        <Link to="/categories" className="cart-btn" aria-label="Shopping cart">
+                            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                                <circle cx="9" cy="20" r="1" />
+                                <circle cx="18" cy="20" r="1" />
+                                <path d="M3 4h2l2.2 11h11.3l1.8-8H7" />
+                            </svg>
+                        </Link>
+                        <Link to="/categories" className="login-btn">Login / Sign Up</Link>
                     </div>
                 </div>
+            </div>
+
+            <nav className="header-sub" aria-label="Primary">
+                <div className="header-inner sub-inner">
+                    <NavLink to="/" end>Home</NavLink>
+                    <NavLink to="/categories">Books</NavLink>
+                    <Link to="/categories">Categories</Link>
+                    <Link to="/categories">Deals</Link>
+                    <Link to="/categories">About</Link>
+                </div>
             </nav>
-        </>
+        </header>
     )
 }
