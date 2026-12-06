@@ -16,14 +16,6 @@ export default function NavBar() {
                         BookNest
                     </Link>
 
-                    <form className="header-search" role="search" onSubmit={(event) => event.preventDefault()}>
-                        <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                            <circle cx="11" cy="11" r="7" />
-                            <path d="M20 20l-3.5-3.5" />
-                        </svg>
-                        <input type="search" placeholder="Search for books, authors, genres..." aria-label="Search for books, authors, genres" />
-                    </form>
-
                     <div className="header-actions">
                         <Link to="/categories" className="cart-btn" aria-label="Shopping cart">
                             <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -32,7 +24,7 @@ export default function NavBar() {
                                 <path d="M3 4h2l2.2 11h11.3l1.8-8H7" />
                             </svg>
                         </Link>
-                        <Link to="/categories" className="login-btn">Login / Sign Up</Link>
+                        <Link to="/login" className="login-btn">Login / Sign Up</Link>
                     </div>
                 </div>
             </div>
