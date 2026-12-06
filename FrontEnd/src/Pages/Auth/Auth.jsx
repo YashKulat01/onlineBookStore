@@ -21,7 +21,7 @@ export default function Auth({ mode = 'login' }) {
                             <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z" />
                             <path d="M4 5.5v16M8 7h8M8 11h6" />
                         </svg>
-                        <span>BookNest</span>
+                        <span>BookNext</span>
                     </div>
 
                     <div className="auth-illustration-copy">

@@ -1,3 +1,14 @@
+a {
+  text-decoration: none;
+  color: #30251f;
+  transition: 0.3s;
+}
+
+a:hover {
+  color: inherit;
+}
+
+
 .site-footer {
   --footer-white: #ffffff;
   background: #198754;

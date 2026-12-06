@@ -1,0 +1,269 @@
+
+.about-page {
+  color: #30251f;
+  background: #fff;
+  font-family: inherit;
+}
+
+/* Hero */
+.about-hero {
+  min-height: 380px;
+  padding: 80px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  background:
+    linear-gradient(rgba(35, 22, 15, 0.72), rgba(35, 22, 15, 0.72)),
+    url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1600')
+    center/cover;
+}
+
+.about-hero-content {
+  max-width: 750px;
+}
+
+.about-tag {
+  display: inline-block;
+  color: #08775b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+
+.about-hero .about-tag {
+  color: #08775b;
+}
+
+.about-hero h1 {
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.about-hero p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #eee4dc;
+  margin-bottom: 30px;
+}
+
+.about-button,
+.about-bottom-button {
+  display: inline-block;
+  padding: 13px 28px;
+  background: #08775b;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.about-button:hover,
+.about-bottom-button:hover {
+  background: #08775b;
+}
+
+/* Introduction */
+.about-intro {
+  padding: 80px 10%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 55px;
+}
+
+.about-intro-image img {
+  width: 100%;
+  height: 370px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.about-intro-content h2 {
+  font-size: 34px;
+  margin-bottom: 20px;
+}
+
+.about-intro-content p {
+  font-size: 15px;
+  color: #74675f;
+  line-height: 1.9;
+  margin-bottom: 14px;
+}
+
+/* Mission and Vision */
+.about-mission {
+  padding: 75px 10%;
+  background: #faf6f1;
+}
+
+.about-section-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.about-section-heading h2 {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.about-section-heading p {
+  color: #81736a;
+  font-size: 15px;
+}
+
+.mission-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.mission-card {
+  padding: 35px;
+  background: white;
+  border-radius: 10px;
+  text-align: center;
+  border: 1px solid #eee5dc;
+}
+
+.mission-icon {
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+
+.mission-card h3 {
+  font-size: 22px;
+  color: #08775b;
+  margin-bottom: 15px;
+}
+
+.mission-card p {
+  color: #74675f;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Features */
+.about-features {
+  padding: 80px 8%;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.about-feature-card {
+  padding: 30px 20px;
+  text-align: center;
+  background: #fffaf5;
+  border: 1px solid #f0e5da;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.about-feature-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.about-feature-card span {
+  font-size: 36px;
+}
+
+.about-feature-card h3 {
+  font-size: 17px;
+  margin: 18px 0 12px;
+  color: #08775b;
+}
+
+.about-feature-card p {
+  font-size: 13px;
+  color: #74675f;
+  line-height: 1.8;
+}
+
+/* Bottom CTA */
+.about-bottom {
+  padding: 65px 20px;
+  background: #08775b;
+  text-align: center;
+  color: white;
+}
+
+.about-bottom h2 {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.about-bottom p {
+  color: #eee0d3;
+  font-size: 15px;
+  margin-bottom: 25px;
+  line-height: 1.7;
+}
+
+.about-bottom-button {
+  background: white;
+  color: #08775b;
+}
+
+.about-bottom-button:hover {
+  background: #f0dfcd;
+  color: #08775b;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-intro {
+    gap: 30px;
+    padding: 60px 6%;
+  }
+}
+
+@media (max-width: 600px) {
+  .about-hero {
+    min-height: 330px;
+    padding: 55px 6%;
+  }
+
+  .about-intro {
+    grid-template-columns: 1fr;
+    padding: 50px 6%;
+  }
+
+  .about-intro-image img {
+    height: 260px;
+  }
+
+  .about-intro-content h2 {
+    font-size: 27px;
+  }
+
+  .mission-grid,
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-mission,
+  .about-features {
+    padding: 55px 6%;
+  }
+
+  .about-section-heading h2 {
+    font-size: 26px;
+  }
+
+  .about-bottom h2 {
+    font-size: 24px;
+  }
+}

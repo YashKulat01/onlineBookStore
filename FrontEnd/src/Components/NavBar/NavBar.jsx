@@ -13,7 +13,7 @@ export default function NavBar() {
                                 <path d="M4 5.5v16M8 7h8M8 11h6" />
                             </svg>
                         </span>
-                        BookNest
+                        BookNext
                     </Link>
 
                     <div className="header-actions">
@@ -35,7 +35,7 @@ export default function NavBar() {
                     <NavLink to="/categories">Books</NavLink>
                     <Link to="/categories">Categories</Link>
                     <Link to="/categories">Deals</Link>
-                    <Link to="/categories">About</Link>
+                    <Link to="/about">About</Link>
                 </div>
             </nav>
         </header>

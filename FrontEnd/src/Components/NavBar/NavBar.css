@@ -1,3 +1,13 @@
+.brand{
+  text-decoration: none;
+  color: #ddd5d1;
+  transition: 0.3s;
+}
+
+.brand:hover {
+  color: #ffff;
+}
+
 .site-header {
     background: #ffffff;
     border-bottom: 1px solid #e6ece9;

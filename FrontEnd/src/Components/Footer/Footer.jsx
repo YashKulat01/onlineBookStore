@@ -28,7 +28,7 @@ export default function Footer() {
               <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z" />
               <path d="M4 5.5v16M8 7h8M8 11h8" />
             </svg>
-            <span>BookNest</span>
+            <span>BookNext</span>
           </a>
           <p>
             Find your next great read and make room for a new favorite.
@@ -40,12 +40,12 @@ export default function Footer() {
           <a href="#">Home</a>
           <a href="#">Books</a>
           <a href="#">Categories</a>
-          <a href="#">About us</a>
+          <a href="/about">About us</a>
         </nav>
 
         <nav className="footer-column" aria-label="Customer care">
           <h3>Customer care</h3>
-          <a href="#">Contact us</a>
+          <a href="/contact">Contact us</a>
           <a href="#">FAQs</a>
           <a href="#">Shipping</a>
           <a href="#">Returns</a>
