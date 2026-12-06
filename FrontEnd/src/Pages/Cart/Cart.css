@@ -226,6 +226,9 @@
 }
 
 .checkout-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   height: 38px;
   margin-top: 2px;
   border: 0;
@@ -235,6 +238,7 @@
   font-size: 12px;
   font-weight: 800;
   cursor: pointer;
+  text-decoration: none;
 }
 
 .checkout-button:hover,

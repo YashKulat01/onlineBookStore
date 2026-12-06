@@ -139,7 +139,7 @@ export default function Cart() {
                 <span>Total</span>
                 <strong>₹{total}</strong>
               </div>
-              <button type="button" className="checkout-button">Proceed to Checkout</button>
+              <Link to="/checkout" className="checkout-button">Proceed to Checkout</Link>
             </div>
           </aside>
         )}

@@ -4,6 +4,7 @@ import Home from "../Pages/Home/Home";
 import Categories from "../Pages/Categories/Categories";
 import Auth from "../Pages/Auth/Auth";
 import Cart from "../Pages/Cart/Cart";
+import Checkout from "../Pages/Checkout/Checkout";
 
 
 export const routes = createBrowserRouter([
@@ -16,6 +17,7 @@ export const routes = createBrowserRouter([
             { path: "/login", element: <Auth mode="login" /> },
             { path: "/register", element: <Auth mode="register" /> },
             { path: "/cart", element: <Cart /> },
+            { path: "/checkout", element: <Checkout /> },
         ]
     }
 ]);
