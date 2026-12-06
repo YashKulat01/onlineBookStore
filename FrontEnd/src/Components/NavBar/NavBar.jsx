@@ -17,7 +17,7 @@ export default function NavBar() {
                     </Link>
 
                     <div className="header-actions">
-                        <Link to="/categories" className="cart-btn" aria-label="Shopping cart">
+                        <Link to="/cart" className="cart-btn" aria-label="Shopping cart">
                             <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                                 <circle cx="9" cy="20" r="1" />
                                 <circle cx="18" cy="20" r="1" />
