@@ -6,6 +6,7 @@ export default function Card({
     price = 299,
     rating = 4.8,
     image = 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=500',
+    inStock = true,
     variant = 'default',
 }) {
     if (variant === 'featured') {
@@ -44,6 +45,14 @@ export default function Card({
                                 ★ {rating}
                             </span>
                         </div>
+                        <button
+                            type="button"
+                            className="book-card-cart"
+                            disabled={!inStock}
+                            onClick={(event) => event.stopPropagation()}
+                        >
+                            {inStock ? 'Add to Cart' : 'Out of Stock'}
+                        </button>
                     </div>
                 </>
             ) : (

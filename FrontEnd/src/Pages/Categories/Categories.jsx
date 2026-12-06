@@ -64,8 +64,8 @@ export default function Categories() {
         <section className="book-listing">
           <div className="listing-header">
             <div>
-              <p className="listing-eyebrow">Browse collection</p>
               <h1>All Books</h1>
+              <p className="results-count">{visibleBooks.length} books found</p>
             </div>
             <label className="sort-control">
               <span>Sort by</span>
@@ -77,8 +77,6 @@ export default function Categories() {
               </select>
             </label>
           </div>
-
-          <p className="results-count">{visibleBooks.length} books found</p>
 
           {visibleBooks.length ? (
             <div className="book-grid">
