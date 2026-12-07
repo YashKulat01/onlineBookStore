@@ -20,8 +20,9 @@ export const routes = createBrowserRouter([
             { path: "/register", element: <Auth mode="register" /> },
             { path: "/cart", element: <Cart /> },
             { path: "/checkout", element: <Checkout /> },
-            {path: "/about", element: <About/>},
-            { path: "/contact", element: <Contact/> }
+            { path: "/about", element: <About /> },
+            { path: "/contact", element: <Contact /> },
+            { path: "/orders", element: <Orders /> },
         ]
     }
 ]);
