@@ -3,7 +3,7 @@
  */
 package com.book_next.entities;
 
-import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.fasterxml.jackson.annotation.JsonBackReference;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -39,6 +39,6 @@ public class OrderItems {
 	
 	@ManyToOne
 	@JoinColumn(name = "order_id")
-	@JsonManagedReference
+	@JsonBackReference
 	private Order order;
 }
