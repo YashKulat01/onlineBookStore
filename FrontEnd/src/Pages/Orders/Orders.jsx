@@ -5,6 +5,7 @@ import { api, getErrorMessage } from '../../api'
 import './Orders.css'
 
 const statusNames = {
+  PENDING_PAYMENT: 'Pending Payment',
   PLACED: 'Placed',
   CONFIRMED: 'Confirmed',
   PREPARING: 'Preparing',

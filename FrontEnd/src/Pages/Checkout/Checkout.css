@@ -156,6 +156,22 @@
   background: #ffffff;
 }
 
+.payment-test-note {
+  margin: 0 0 12px;
+  color: #718078;
+  font-size: 11px;
+  text-align: center;
+}
+
+.place-order-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.verification-retry {
+  margin-bottom: 12px;
+}
+
 .order-items {
   display: flex;
   flex-direction: column;

@@ -56,6 +56,11 @@
   color: #90651b;
 }
 
+.adminOrderStatus.pending_payment {
+  background: #fff4dc;
+  color: #90651b;
+}
+
 .adminOrderStatus.confirmed,
 .adminOrderStatus.preparing {
   background: #edf3fa;

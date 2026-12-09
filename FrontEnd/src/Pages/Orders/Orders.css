@@ -120,6 +120,11 @@
   color: #9b7627;
 }
 
+.order-status.pending_payment {
+  background: #fff1d8;
+  color: #9b7627;
+}
+
 .order-card-body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 120px;

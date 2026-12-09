@@ -48,7 +48,20 @@ public class AddressServiceImpl implements AddressService {
 
 		Order order = orderRepository.findById(orderId).orElseThrow(() -> new NotFoundException("Order not found !!"));
 
-		Address address = modelMapper.map(addressDTO, Address.class);
+		Address address = order.getAddress();
+		if (address == null) {
+			address = modelMapper.map(addressDTO, Address.class);
+		} else {
+			address.setFirstName(addressDTO.getFirstName());
+			address.setLastName(addressDTO.getLastName());
+			address.setEmail(addressDTO.getEmail());
+			address.setStreet(addressDTO.getStreet());
+			address.setCity(addressDTO.getCity());
+			address.setState(addressDTO.getState());
+			address.setZipCode(addressDTO.getZipCode());
+			address.setCountry(addressDTO.getCountry());
+			address.setPhone(addressDTO.getPhone());
+		}
 
 		address.setOrder(order);
 		order.setAddress(address);

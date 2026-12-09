@@ -10,10 +10,16 @@ import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.book_next.dtos.AddressDTO;
+import com.book_next.entities.Order;
+import com.book_next.entities.User;
+import com.book_next.enums.OrderStatus;
+import com.book_next.repositories.OrderRepository;
 import com.book_next.services.AddressService;
 
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -34,6 +40,9 @@ public class AddressController {
 	
 	@Autowired
 	private AddressService addressService;
+
+	@Autowired
+	private OrderRepository orderRepository;
 	
 	@PostMapping("/add")
 	public ResponseEntity<AddressDTO> addAddress(@RequestBody AddressDTO addressDTO) {
@@ -44,11 +53,35 @@ public class AddressController {
 	}
 	
 	@PostMapping("/add/{id}")
-	public ResponseEntity<AddressDTO> addAddress(@PathVariable Integer id, @RequestBody AddressDTO addressDTO) {
+	public ResponseEntity<AddressDTO> addAddress(@PathVariable Integer id, @RequestBody AddressDTO addressDTO,
+			@AuthenticationPrincipal User currentUser) {
+		Order order = orderRepository.findById(id)
+				.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Order was not found."));
+		if (currentUser == null || order.getUser() == null
+				|| !order.getUser().getId().equals(currentUser.getId())) {
+			throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You can only add an address to your own order.");
+		}
+		if (order.getOrderStatus() != OrderStatus.PENDING_PAYMENT) {
+			throw new ResponseStatusException(HttpStatus.CONFLICT, "The shipping address can no longer be changed.");
+		}
+		if (addressDTO == null || isBlank(addressDTO.getFirstName()) || isBlank(addressDTO.getLastName())
+				|| isBlank(addressDTO.getEmail())
+				|| !addressDTO.getEmail().matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")
+				|| isBlank(addressDTO.getStreet()) || isBlank(addressDTO.getCity())
+				|| isBlank(addressDTO.getState()) || isBlank(addressDTO.getCountry())
+				|| addressDTO.getPhone() == null || addressDTO.getPhone() < 1_000_000_000L
+				|| addressDTO.getPhone() > 9_999_999_999L
+				|| addressDTO.getZipCode() == null || addressDTO.getZipCode() < 1) {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "A complete and valid shipping address is required.");
+		}
 
 		AddressDTO address = addressService.addAddressToOrder(id, addressDTO);
 
 		return new ResponseEntity<AddressDTO>(address, HttpStatus.CREATED);
+	}
+
+	private boolean isBlank(String value) {
+		return value == null || value.isBlank();
 	}
 
 	@GetMapping("/{id}")

@@ -9,13 +9,19 @@ import org.springframework.web.bind.annotation.RestController;
 import com.book_next.dtos.OrderDTO;
 import com.book_next.enums.OrderStatus;
 import com.book_next.services.OrderService;
+import com.book_next.entities.User;
+import com.book_next.enums.AppRole;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -34,18 +40,33 @@ public class OrderController {
 	private OrderService orderService;
 	
 	@PostMapping("/place/{user_id}")
-	public ResponseEntity<OrderDTO> placeOrder(@PathVariable Integer user_id) {
+	public ResponseEntity<OrderDTO> placeOrder(@PathVariable Integer user_id,
+			@AuthenticationPrincipal User currentUser) {
+		if (currentUser == null || !user_id.equals(currentUser.getId())) {
+			throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You can only place orders for your own account.");
+		}
 		return ResponseEntity.ok(orderService.placeOrder(user_id));
 	}
 	
 	@GetMapping("/get_orders/{user_id}")
-	public ResponseEntity<List<OrderDTO>> getOrderByUser(@PathVariable Integer user_id){
+	public ResponseEntity<List<OrderDTO>> getOrderByUser(@PathVariable Integer user_id,
+			@AuthenticationPrincipal User currentUser) {
+		if (currentUser == null || (currentUser.getRole().getRoleName() != AppRole.ROLE_ADMIN
+				&& !user_id.equals(currentUser.getId()))) {
+			throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You can only view your own orders.");
+		}
 		return ResponseEntity.ok(orderService.getOrderByUser(user_id));
 	}
 	
 	@GetMapping("/get_order/{order_id}")
-	public ResponseEntity<OrderDTO> getOrderById(@PathVariable Integer order_id){
-		return ResponseEntity.ok(orderService.getOrderById(order_id));
+	public ResponseEntity<OrderDTO> getOrderById(@PathVariable Integer order_id,
+			@AuthenticationPrincipal User currentUser) {
+		OrderDTO order = orderService.getOrderById(order_id);
+		if (currentUser == null || (currentUser.getRole().getRoleName() != AppRole.ROLE_ADMIN
+				&& !Objects.equals(order.getUserId(), currentUser.getId()))) {
+			throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You can only view your own orders.");
+		}
+		return ResponseEntity.ok(order);
 	}
 	
 	@PutMapping("/{id}/confirm")

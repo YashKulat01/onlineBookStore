@@ -3,7 +3,7 @@ import { api, getErrorMessage } from "../../../api";
 import { useAuth } from "../../../AuthContext";
 import "./Orders.css";
 
-const statusLabels = { PLACED: "Placed", CONFIRMED: "Confirmed", PREPARING: "Preparing", DELIVERED: "Delivered", CANCELLED: "Cancelled" };
+const statusLabels = { PENDING_PAYMENT: "Pending Payment", PLACED: "Placed", CONFIRMED: "Confirmed", PREPARING: "Preparing", DELIVERED: "Delivered", CANCELLED: "Cancelled" };
 const statusActions = { PLACED: [["confirm", "Confirm order"], ["cancel", "Cancel order"]], CONFIRMED: [["prepare", "Mark preparing"]], PREPARING: [["deliver", "Mark delivered"]] };
 
 export default function AdminOrders() {
