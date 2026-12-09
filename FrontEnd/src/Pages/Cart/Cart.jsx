@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../AuthContext'
 import { api, getErrorMessage, getImageUrl } from '../../api'
+import { useToast } from '../../ToastContext'
 import './Cart.css'
 
 function mapCartItems(cart) {
@@ -17,28 +18,29 @@ function mapCartItems(cart) {
 
 export default function Cart() {
   const { user } = useAuth()
+  const showToast = useToast()
   const navigate = useNavigate()
   const [items, setItems] = useState([])
   const [loading, setLoading] = useState(true)
   const [busyBookId, setBusyBookId] = useState(null)
-  const [error, setError] = useState('')
 
   const loadCart = useCallback(async () => {
     if (!user) {
       setItems([])
       setLoading(false)
-      return
+      return false
     }
-    setError('')
     try {
       const { data } = await api.get(`/cart/get_cart/${user.id}`)
       setItems(mapCartItems(data))
+      return true
     } catch (requestError) {
-      setError(getErrorMessage(requestError, 'Could not load your cart.'))
+      showToast(getErrorMessage(requestError, 'Could not load your cart.'), 'error')
+      return false
     } finally {
       setLoading(false)
     }
-  }, [user])
+  }, [showToast, user])
 
   useEffect(() => { loadCart() }, [loadCart])
 
@@ -48,7 +50,6 @@ export default function Cart() {
       return
     }
     setBusyBookId(item.bookId)
-    setError('')
     try {
       if (quantity < 1) {
         await api.delete('/cart/remove_item', { params: { userId: user.id, bookId: item.bookId } })
@@ -57,9 +58,11 @@ export default function Cart() {
           params: { userId: user.id, bookId: item.bookId, quantity },
         })
       }
-      await loadCart()
+      if (await loadCart()) {
+        showToast(quantity < 1 ? 'Removed from cart.' : 'Cart updated.')
+      }
     } catch (requestError) {
-      setError(getErrorMessage(requestError, 'Could not update your cart.'))
+      showToast(getErrorMessage(requestError, 'Could not update your cart.'), 'error')
     } finally {
       setBusyBookId(null)
     }
@@ -74,7 +77,6 @@ export default function Cart() {
       <div className="cart-layout">
         <section className="cart-items-panel">
           <h1>Your Cart <span>({itemCount} items)</span></h1>
-          {error && <p className="adminFormMessage error" role="alert">{error}</p>}
           {loading ? <p role="status">Loading your cart...</p> : !user ? (
             <div className="empty-cart">
               <h2>Sign in to view your cart</h2>

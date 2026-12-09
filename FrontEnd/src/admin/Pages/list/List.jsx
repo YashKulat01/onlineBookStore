@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 import { api, getErrorMessage, getImageUrl } from "../../../api";
 import { useAuth } from "../../../AuthContext";
+import { useToast } from "../../../ToastContext";
 import "./List.css";
 
 export default function BookList() {
   const { isAdmin } = useAuth();
+  const showToast = useToast();
   const [books, setBooks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [deletingId, setDeletingId] = useState(null);
@@ -36,6 +38,7 @@ export default function BookList() {
     try {
       await api.delete(`/book/del_book/${encodeURIComponent(book.bookTitle)}`);
       setBooks((current) => current.filter((item) => item.bookId !== book.bookId));
+      showToast("Book removed from the catalogue.");
     } catch (requestError) {
       setError(getErrorMessage(requestError, "Could not remove this book."));
     } finally {

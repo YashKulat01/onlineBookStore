@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { api, getErrorMessage } from "../../../api";
 import { useAuth } from "../../../AuthContext";
+import { useToast } from "../../../ToastContext";
 import "./Orders.css";
 
 const statusLabels = { PENDING_PAYMENT: "Pending Payment", PLACED: "Placed", CONFIRMED: "Confirmed", PREPARING: "Preparing", DELIVERED: "Delivered", CANCELLED: "Cancelled" };
@@ -8,6 +9,7 @@ const statusActions = { PLACED: [["confirm", "Confirm order"], ["cancel", "Cance
 
 export default function AdminOrders() {
   const { isAdmin } = useAuth();
+  const showToast = useToast();
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [updatingId, setUpdatingId] = useState(null);
@@ -34,6 +36,7 @@ export default function AdminOrders() {
     try {
       const { data } = await api.put(`/orders/${id}/${action}`);
       setOrders((current) => current.map((order) => order.id === id ? data : order));
+      showToast(`Order #${id} updated.`);
     } catch (requestError) {
       setError(getErrorMessage(requestError, "Could not update this order."));
     } finally {

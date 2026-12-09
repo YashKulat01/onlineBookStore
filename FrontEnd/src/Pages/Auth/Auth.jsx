@@ -1,23 +1,29 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import './Auth.css';
 import { api, getErrorMessage } from '../../api';
 import { useAuth } from '../../AuthContext';
+import { useToast } from '../../ToastContext';
 
 export default function Auth({ mode = 'login' }) {
     const isLogin = mode === 'login';
     const navigate = useNavigate();
     const location = useLocation();
     const { signIn } = useAuth();
+    const showToast = useToast();
+    const handledLocationMessage = useRef(false);
     const [showPassword, setShowPassword] = useState(false);
     const [loading, setLoading] = useState(false);
-    const [error, setError] = useState('');
-    const [success, setSuccess] = useState(location.state?.message || '');
+
+    useEffect(() => {
+        if (!location.state?.message || handledLocationMessage.current) return;
+        handledLocationMessage.current = true;
+        showToast(location.state.message, 'info');
+        navigate(location.pathname, { replace: true, state: null });
+    }, [location.pathname, location.state, navigate, showToast]);
 
     const handleSubmit = async (event) => {
         event.preventDefault();
-        setError('');
-        setSuccess('');
         setLoading(true);
         const values = Object.fromEntries(new FormData(event.currentTarget));
 
@@ -30,6 +36,7 @@ export default function Auth({ mode = 'login' }) {
                 if (!data.token || !data.userDto) throw new Error('The server returned an invalid login response.');
                 signIn(data.token, data.userDto);
                 const role = data.userDto.role?.roleName;
+                showToast('Signed in successfully.');
                 navigate(role === 'ROLE_ADMIN' || role === 'ADMIN' ? '/admin/books' : '/');
             } else {
                 await api.post('/users/register', {
@@ -38,10 +45,11 @@ export default function Auth({ mode = 'login' }) {
                     password: values.password,
                     phoneNo: values.phoneNo,
                 });
-                navigate('/login', { state: { message: 'Your account was created. Sign in to continue.' } });
+                showToast('Your account was created. Sign in to continue.');
+                navigate('/login');
             }
         } catch (requestError) {
-            setError(getErrorMessage(requestError, isLogin ? 'Could not sign in.' : 'Could not create your account.'));
+            showToast(getErrorMessage(requestError, isLogin ? 'Could not sign in.' : 'Could not create your account.'), 'error');
         } finally {
             setLoading(false);
         }
@@ -151,8 +159,6 @@ export default function Auth({ mode = 'login' }) {
                             </div>
                         )}
 
-                        {error && <p className="auth-status error" role="alert">{error}</p>}
-                        {success && <p className="auth-status" role="status">{success}</p>}
                         <button type="submit" className="auth-submit" disabled={loading}>
                             {loading ? 'Please wait...' : isLogin ? 'Login' : 'Create Account'}
                         </button>

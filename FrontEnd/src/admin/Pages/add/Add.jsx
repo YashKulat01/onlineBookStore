@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { api, getErrorMessage } from "../../../api";
 import { useAuth } from "../../../AuthContext";
+import { useToast } from "../../../ToastContext";
 import "./Add.css";
 
 const categories = [
@@ -21,15 +22,14 @@ const categories = [
 
 export default function AddBook() {
   const { isAdmin } = useAuth();
+  const showToast = useToast();
   const [image, setImage] = useState(null);
   const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
   const handleSubmit = async (event) => {
     event.preventDefault();
     setError("");
-    setMessage("");
     if (!isAdmin) {
       setError("Sign in with an administrator account to add books.");
       return;
@@ -59,7 +59,7 @@ export default function AddBook() {
       await api.post("/book/add_book", payload);
       form.reset();
       setImage(null);
-      setMessage("Book added to the catalogue.");
+      showToast("Book added to the catalogue.");
     } catch (requestError) {
       setError(getErrorMessage(requestError, "Could not add this book."));
     } finally {
@@ -98,7 +98,6 @@ export default function AddBook() {
           <label className="bookDescriptionField">Description<textarea name="bookDescription" rows="4" maxLength="2000" placeholder="A short description of the book" /></label>
         </div>
         {error && <p className="adminFormMessage error" role="alert">{error}</p>}
-        {message && <p className="adminFormMessage success" role="status">{message}</p>}
         <button className="adminPrimaryButton" type="submit" disabled={loading}>{loading ? "Adding book..." : "Add book"}</button>
       </form>
     </section>

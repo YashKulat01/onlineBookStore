@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../AuthContext';
 import { api, getErrorMessage, getImageUrl } from '../../api';
+import { useToast } from '../../ToastContext';
 import './Card.css';
 
 export default function Card({
@@ -16,8 +17,8 @@ export default function Card({
 }) {
     const navigate = useNavigate();
     const { user } = useAuth();
+    const showToast = useToast();
     const [adding, setAdding] = useState(false);
-    const [message, setMessage] = useState('');
 
     const addToCart = async () => {
         if (!user) {
@@ -25,14 +26,13 @@ export default function Card({
             return;
         }
         setAdding(true);
-        setMessage('');
         try {
             await api.post('/cart/add_cart', null, {
                 params: { userId: user.id, bookId, quantity: 1 },
             });
-            setMessage('Added to cart');
+            showToast('Added to cart.');
         } catch (error) {
-            setMessage(getErrorMessage(error, 'Could not add this book.'));
+            showToast(getErrorMessage(error, 'Could not add this book.'), 'error');
         } finally {
             setAdding(false);
         }
@@ -82,7 +82,6 @@ export default function Card({
                         >
                             {!inStock ? 'Out of Stock' : adding ? 'Adding...' : 'Add to Cart'}
                         </button>
-                        {message && <p className={`cart-feedback${message === 'Added to cart' ? ' success' : ''}`} role="status">{message}</p>}
                     </div>
                 </>
             ) : (

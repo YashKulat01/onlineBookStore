@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../AuthContext'
 import { api, getErrorMessage, getImageUrl } from '../../api'
+import { useToast } from '../../ToastContext'
 import './Checkout.css'
 
 const verificationStorageKey = 'booknext-razorpay-verification'
@@ -56,6 +57,7 @@ function orderMatchesCart(order, cartItems) {
 
 export default function Checkout() {
   const { user } = useAuth()
+  const showToast = useToast()
   const navigate = useNavigate()
   const [items, setItems] = useState([])
   const [loading, setLoading] = useState(true)
@@ -143,7 +145,8 @@ export default function Checkout() {
       setVerificationProof(null)
       setPendingOrder(null)
       setCancelNeedsRetry(false)
-      navigate('/orders', { state: { message: `Payment received for order #${orderId}.` } })
+      showToast(`ORder completed !!`)
+      navigate('/orders')
     } catch (requestError) {
       let cancelMessage = ''
       if (requestError.response?.status === 400) {
