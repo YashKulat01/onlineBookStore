@@ -49,7 +49,6 @@ export default function Card({
                             type="button"
                             className="book-card-cart"
                             disabled={!inStock}
-                            onClick={(event) => event.stopPropagation()}
                         >
                             {inStock ? 'Add to Cart' : 'Out of Stock'}
                         </button>

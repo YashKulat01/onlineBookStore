@@ -32,9 +32,7 @@ export default function NavBar() {
             <nav className="header-sub" aria-label="Primary">
                 <div className="header-inner sub-inner">
                     <NavLink to="/" end>Home</NavLink>
-                    <NavLink to="/categories">Books</NavLink>
                     <Link to="/categories">Categories</Link>
-                    <Link to="/categories">Deals</Link>
                     <Link to="/about">About</Link>
                 </div>
             </nav>

@@ -1,0 +1,223 @@
+.bookAdminPage {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  color: #1c392f;
+}
+
+.adminPageHeader {
+  margin: 0 0 1.5rem;
+}
+
+.adminEyebrow {
+  margin: 0 0 0.4rem;
+  color: #23805c;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.adminPageHeader h1 {
+  margin: 0;
+  color: #173d36;
+  font-size: clamp(1.55rem, 3vw, 2rem);
+  letter-spacing: -0.035em;
+}
+
+.adminPageHeader > p:last-child {
+  margin: 0.45rem 0 0;
+  color: #718078;
+  font-size: 0.92rem;
+}
+
+.bookForm {
+  display: grid;
+  grid-template-columns: minmax(180px, 250px) minmax(0, 1fr);
+  gap: 1.6rem 2rem;
+  padding: clamp(1.1rem, 3vw, 2rem);
+  background: #fff;
+  border: 1px solid #e6ede8;
+  border-radius: 12px;
+  box-shadow: 0 8px 26px rgba(23, 61, 54, 0.035);
+}
+
+.bookCoverField,
+.bookFormFields label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: #344f44;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.bookImagePicker {
+  display: flex;
+  min-height: 220px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px dashed #bfd2c5;
+  border-radius: 9px;
+  background: #f8faf8;
+  color: #668075;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.bookImagePicker:hover {
+  border-color: #428365;
+  background: #f1f7f2;
+}
+
+.bookImagePicker img {
+  width: 130px;
+  height: 150px;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.bookFormFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 1rem;
+}
+
+.bookFormFields label > span {
+  color: #c1493e;
+}
+
+.bookFormFields input,
+.bookFormFields select,
+.bookFormFields textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 0.72rem 0.8rem;
+  border: 1px solid #dce6df;
+  border-radius: 7px;
+  background: #fff;
+  color: #203d32;
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.bookFormFields textarea {
+  min-height: 105px;
+  resize: vertical;
+}
+
+.bookFormFields input::placeholder,
+.bookFormFields textarea::placeholder {
+  color: #9aa89f;
+  font-weight: 400;
+}
+
+.bookFormFields input:focus,
+.bookFormFields select:focus,
+.bookFormFields textarea:focus {
+  outline: 3px solid rgba(35, 128, 92, 0.14);
+  border-color: #31815e;
+}
+
+.bookDescriptionField {
+  grid-column: 1 / -1;
+}
+
+.adminPrimaryButton,
+.adminCancelButton {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 0.87rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s, opacity 0.2s;
+}
+
+.adminPrimaryButton {
+  color: #fff;
+  background: #176345;
+}
+
+.adminPrimaryButton:hover:not(:disabled) {
+  background: #104c36;
+}
+
+.adminCancelButton {
+  color: #a63e36;
+  background: #fff;
+  border-color: #ecd5d2;
+}
+
+.adminCancelButton:hover:not(:disabled) {
+  background: #fff4f2;
+}
+
+.adminPrimaryButton:active:not(:disabled),
+.adminCancelButton:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.adminPrimaryButton:disabled,
+.adminCancelButton:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.bookForm > .adminPrimaryButton {
+  justify-self: start;
+}
+
+.adminFormMessage {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: 7px;
+  font-size: 0.88rem;
+}
+
+.adminFormMessage.error {
+  color: #9c302a;
+  background: #fff2f0;
+  border: 1px solid #f1d5d1;
+}
+
+.adminFormMessage.success {
+  color: #176345;
+  background: #edf7f0;
+  border: 1px solid #d6eadd;
+}
+
+@media (max-width: 760px) {
+  .bookForm {
+    grid-template-columns: 1fr;
+  }
+
+  .bookImagePicker {
+    min-height: 180px;
+  }
+}
+
+@media (max-width: 520px) {
+  .bookFormFields {
+    grid-template-columns: 1fr;
+  }
+
+  .bookDescriptionField {
+    grid-column: auto;
+  }
+
+  .bookForm > .adminPrimaryButton {
+    width: 100%;
+  }
+}

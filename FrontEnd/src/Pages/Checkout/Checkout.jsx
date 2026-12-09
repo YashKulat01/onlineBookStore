@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import './Checkout.css'
 
@@ -22,9 +21,8 @@ const orderItems = [
 ]
 
 export default function Checkout() {
-  const [deliveryType, setDeliveryType] = useState('standard')
   const subtotal = orderItems.reduce((total, item) => total + item.price * item.quantity, 0)
-  const delivery = deliveryType === 'express' ? 100 : 40
+  const delivery = 40
   const total = subtotal + delivery
 
   return (
@@ -88,13 +86,12 @@ export default function Checkout() {
 
           <div className="checkout-section delivery-section">
             <h2>Delivery Method</h2>
-            <label className={`delivery-option ${deliveryType === 'standard' ? 'selected' : ''}`}>
+            <label className="delivery-option selected">
               <input
                 type="radio"
                 name="delivery"
                 value="standard"
-                checked={deliveryType === 'standard'}
-                onChange={(event) => setDeliveryType(event.target.value)}
+                defaultChecked
               />
               <span className="radio-mark" />
               <span className="delivery-copy">
@@ -103,13 +100,11 @@ export default function Checkout() {
               </span>
               <strong className="delivery-price">₹40</strong>
             </label>
-            <label className={`delivery-option ${deliveryType === 'express' ? 'selected' : ''}`}>
+            <label className="delivery-option">
               <input
                 type="radio"
                 name="delivery"
                 value="express"
-                checked={deliveryType === 'express'}
-                onChange={(event) => setDeliveryType(event.target.value)}
               />
               <span className="radio-mark" />
               <span className="delivery-copy">

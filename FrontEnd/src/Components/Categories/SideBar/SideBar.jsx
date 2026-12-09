@@ -1,4 +1,3 @@
-import React, { useEffect, useState } from "react";
 import "./SideBar.css";
 
 const categories = [
@@ -21,38 +20,7 @@ const priceRanges = [
 
 const ratings = [4, 3, 2, 1];
 
-export default function Sidebar({ onFiltersChange }) {
-  const [selectedCategories, setSelectedCategories] = useState([]);
-  const [selectedPrices, setSelectedPrices] = useState([]);
-  const [selectedRating, setSelectedRating] = useState(null);
-  const [availability, setAvailability] = useState([]);
-  const [maxPrice, setMaxPrice] = useState(1000);
-
-  useEffect(() => {
-    onFiltersChange?.({
-      categories: selectedCategories,
-      priceRanges: selectedPrices,
-      rating: selectedRating,
-      availability,
-      maxPrice,
-    });
-  }, [
-    selectedCategories,
-    selectedPrices,
-    selectedRating,
-    availability,
-    maxPrice,
-    onFiltersChange,
-  ]);
-
-  const toggleItem = (value, list, setList) => {
-    setList(
-      list.includes(value)
-        ? list.filter((item) => item !== value)
-        : [...list, value]
-    );
-  };
-
+export default function Sidebar() {
   return (
     <aside className="category-sidebar">
       <div className="sidebar-heading">
@@ -64,14 +32,7 @@ export default function Sidebar({ onFiltersChange }) {
           <label className="filter-option" key={category}>
             <input
               type="checkbox"
-              checked={selectedCategories.includes(category)}
-              onChange={() =>
-                toggleItem(
-                  category,
-                  selectedCategories,
-                  setSelectedCategories
-                )
-              }
+              name="category"
             />
             <span>{category}</span>
           </label>
@@ -87,14 +48,7 @@ export default function Sidebar({ onFiltersChange }) {
           <label className="filter-option" key={range.label}>
             <input
               type="checkbox"
-              checked={selectedPrices.includes(range.label)}
-              onChange={() =>
-                toggleItem(
-                  range.label,
-                  selectedPrices,
-                  setSelectedPrices
-                )
-              }
+              name="price"
             />
             <span>{range.label}</span>
           </label>
@@ -126,12 +80,7 @@ export default function Sidebar({ onFiltersChange }) {
           <label className="filter-option" key={rating}>
             <input
               type="checkbox"
-              checked={selectedRating === rating}
-              onChange={() =>
-                setSelectedRating(
-                  selectedRating === rating ? null : rating
-                )
-              }
+              name="rating"
             />
 
             <span>
@@ -150,26 +99,14 @@ export default function Sidebar({ onFiltersChange }) {
           <label className="filter-option" key={item}>
             <input
               type="checkbox"
-              checked={availability.includes(item)}
-              onChange={() =>
-                toggleItem(item, availability, setAvailability)
-              }
+              name="availability"
             />
             <span>{item}</span>
           </label>
         ))}
       </div>
 
-      <button
-        className="clear-filters"
-        onClick={() => {
-          setSelectedCategories([]);
-          setSelectedPrices([]);
-          setSelectedRating(null);
-          setAvailability([]);
-          setMaxPrice(1000);
-        }}
-      >
+      <button type="button" className="clear-filters">
         Clear All Filters
       </button>
     </aside>

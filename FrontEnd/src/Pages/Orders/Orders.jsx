@@ -1,4 +1,3 @@
-import { useMemo, useState } from 'react'
 import './Orders.css'
 
 const orders = [
@@ -51,15 +50,7 @@ const orders = [
 const tabs = ['All Orders', 'Processing', 'Shipped', 'Delivered']
 
 export default function Orders() {
-  const [activeTab, setActiveTab] = useState('All Orders')
-
-  const visibleOrders = useMemo(
-    () =>
-      activeTab === 'All Orders'
-        ? orders
-        : orders.filter((order) => order.status === activeTab),
-    [activeTab],
-  )
+  const visibleOrders = orders
 
   return (
     <main className="orders-page">
@@ -74,10 +65,9 @@ export default function Orders() {
             <button
               type="button"
               role="tab"
-              aria-selected={activeTab === tab}
-              className={activeTab === tab ? 'active' : ''}
+              aria-selected={tab === 'All Orders'}
+              className={tab === 'All Orders' ? 'active' : ''}
               key={tab}
-              onClick={() => setActiveTab(tab)}
             >
               {tab}
             </button>

@@ -1,4 +1,3 @@
-import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import './Cart.css'
 
@@ -30,31 +29,11 @@ const initialItems = [
 ]
 
 export default function Cart() {
-  const [items, setItems] = useState(initialItems)
-  const [promoCode, setPromoCode] = useState('')
-
-  const itemCount = items.reduce((total, item) => total + item.quantity, 0)
-  const subtotal = useMemo(
-    () => items.reduce((total, item) => total + item.price * item.quantity, 0),
-    [items],
-  )
+  const items = initialItems
+  const itemCount = 3
+  const subtotal = 1140
   const delivery = subtotal > 0 ? 40 : 0
   const total = subtotal + delivery
-
-  const changeQuantity = (id, change) => {
-    setItems((currentItems) =>
-      currentItems
-        .map((item) =>
-          item.id === id
-            ? { ...item, quantity: Math.max(1, item.quantity + change) }
-            : item,
-        ),
-    )
-  }
-
-  const removeItem = (id) => {
-    setItems((currentItems) => currentItems.filter((item) => item.id !== id))
-  }
 
   return (
     <main className="cart-page">
@@ -76,7 +55,6 @@ export default function Cart() {
                     <button
                       type="button"
                       className="remove-item"
-                      onClick={() => removeItem(item.id)}
                       aria-label={`Remove ${item.title}`}
                     >
                       <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
@@ -84,9 +62,9 @@ export default function Cart() {
                       </svg>
                     </button>
                     <div className="quantity-control" aria-label={`Quantity for ${item.title}`}>
-                      <button type="button" onClick={() => changeQuantity(item.id, -1)} aria-label="Decrease quantity">−</button>
+                      <button type="button" aria-label="Decrease quantity">−</button>
                       <span>{item.quantity}</span>
-                      <button type="button" onClick={() => changeQuantity(item.id, 1)} aria-label="Increase quantity">+</button>
+                      <button type="button" aria-label="Increase quantity">+</button>
                     </div>
                   </div>
                 </article>
@@ -117,12 +95,9 @@ export default function Cart() {
               <div className="promo-row">
                 <input
                   type="text"
-                  value={promoCode}
-                  onChange={(event) => setPromoCode(event.target.value)}
                   placeholder="Enter promo code"
                   aria-label="Promo code"
                 />
-                <button type="button" onClick={() => setPromoCode(promoCode.trim())}>Apply</button>
               </div>
             </div>
 

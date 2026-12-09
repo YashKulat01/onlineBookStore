@@ -1,0 +1,177 @@
+.adminOrdersPage {
+  max-width: 1000px;
+}
+
+.ordersAdminList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.adminOrderCard {
+  overflow: hidden;
+  border: 1px solid #e5ece7;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 7px 22px rgba(23, 61, 54, 0.035);
+}
+
+.adminOrderHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.15rem;
+  border-bottom: 1px solid #e9efeb;
+  background: #f8faf8;
+}
+
+.adminOrderHeader > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.adminOrderHeader strong {
+  color: #224638;
+  font-size: 0.94rem;
+}
+
+.adminOrderHeader > div > span {
+  color: #839087;
+  font-size: 0.78rem;
+}
+
+.adminOrderStatus {
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  background: #edf2ef;
+  color: #566a5e;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.adminOrderStatus.placed {
+  background: #fff4dc;
+  color: #90651b;
+}
+
+.adminOrderStatus.confirmed,
+.adminOrderStatus.preparing {
+  background: #edf3fa;
+  color: #426588;
+}
+
+.adminOrderStatus.delivered {
+  background: #e8f5ec;
+  color: #26714c;
+}
+
+.adminOrderStatus.cancelled {
+  background: #fff0ee;
+  color: #a9473f;
+}
+
+.adminOrderBody {
+  padding: 0.25rem 1.15rem 0;
+}
+
+.adminOrderBody ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.adminOrderBody li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid #f0f3f1;
+  color: #3e584a;
+  font-size: 0.86rem;
+}
+
+.adminOrderBody li > span:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.adminOrderBody li small {
+  color: #87958d;
+  font-size: 0.76rem;
+}
+
+.adminOrderBody li > span:last-child {
+  color: #385944;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.adminOrderTotal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0.9rem 0;
+  color: #6d7d73;
+  font-size: 0.84rem;
+}
+
+.adminOrderTotal strong {
+  color: #1d5038;
+  font-size: 0.98rem;
+}
+
+.adminOrderActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  padding: 0 1.15rem 1rem;
+}
+
+.adminOrderActions .adminPrimaryButton,
+.adminOrderActions .adminCancelButton {
+  min-height: 36px;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.8rem;
+}
+
+.ordersAdminEmpty {
+  padding: 3.5rem 1rem;
+  border: 1px dashed #d4e2d8;
+  border-radius: 10px;
+  background: #fff;
+  color: #718078;
+  text-align: center;
+}
+
+.ordersAdminEmpty h2 {
+  margin: 0 0 0.4rem;
+  color: #234537;
+  font-size: 1.15rem;
+}
+
+.ordersAdminEmpty p {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.ordersError {
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 520px) {
+  .adminOrderHeader {
+    align-items: flex-start;
+  }
+
+  .adminOrderBody,
+  .adminOrderHeader,
+  .adminOrderActions {
+    padding-left: 0.85rem;
+    padding-right: 0.85rem;
+  }
+}

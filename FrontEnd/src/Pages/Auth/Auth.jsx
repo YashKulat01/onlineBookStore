@@ -1,17 +1,8 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import './Auth.css';
 
 export default function Auth({ mode = 'login' }) {
     const isLogin = mode === 'login';
-    const [showPassword, setShowPassword] = useState(false);
-    const [submitted, setSubmitted] = useState(false);
-
-    const handleSubmit = (event) => {
-        event.preventDefault();
-        setSubmitted(true);
-    };
-
     return (
         <main className="auth-page">
             <section className="auth-card" aria-label={isLogin ? 'Login' : 'Register'}>
@@ -25,7 +16,7 @@ export default function Auth({ mode = 'login' }) {
                     </div>
 
                     <div className="auth-illustration-copy">
-                        <h2>{isLogin ? 'Welcome Back!' : 'Join BookNest'}</h2>
+                        <h2>{isLogin ? 'Welcome Back!' : 'Join BookNext'}</h2>
                         <p>
                             {isLogin
                                 ? 'Sign in to continue your reading journey.'
@@ -55,7 +46,7 @@ export default function Auth({ mode = 'login' }) {
                         <Link className={isLogin ? 'active' : ''} to="/login">Login</Link>
                     </nav>
 
-                    <form className="auth-form" onSubmit={handleSubmit}>
+                    <form className="auth-form">
                         <h1>{isLogin ? 'Welcome Back' : 'Create Account'}</h1>
 
                         {!isLogin && (
@@ -87,7 +78,7 @@ export default function Auth({ mode = 'login' }) {
                             <span>Password</span>
                             <div className="password-field">
                                 <input
-                                    type={showPassword ? 'text' : 'password'}
+                                    type="password"
                                     name="password"
                                     placeholder="Enter your password"
                                     minLength={6}
@@ -95,10 +86,9 @@ export default function Auth({ mode = 'login' }) {
                                 />
                                 <button
                                     type="button"
-                                    onClick={() => setShowPassword((visible) => !visible)}
-                                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                                    aria-label="Show password"
                                 >
-                                    {showPassword ? 'Hide' : 'Show'}
+                                    Show
                                 </button>
                             </div>
                         </label>
@@ -117,11 +107,6 @@ export default function Auth({ mode = 'login' }) {
                             {isLogin ? 'Login' : 'Create Account'}
                         </button>
 
-                        {submitted && (
-                            <p className="auth-status" role="status">
-                                {isLogin ? 'Login details submitted.' : 'Registration details submitted.'}
-                            </p>
-                        )}
                     </form>
                 </div>
             </section>

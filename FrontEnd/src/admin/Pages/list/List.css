@@ -1,0 +1,162 @@
+.cataloguePage {
+  max-width: 1180px;
+}
+
+.catalogueHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.catalogueCount {
+  flex: 0 0 auto;
+  margin-bottom: 0.2rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid #dce9df;
+  border-radius: 999px;
+  background: #edf5ef;
+  color: #28694d;
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.catalogueTableWrap {
+  overflow: auto;
+  background: #fff;
+  border: 1px solid #e6ede8;
+  border-radius: 11px;
+  box-shadow: 0 8px 26px rgba(23, 61, 54, 0.035);
+}
+
+.catalogueTable {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.catalogueTable th {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid #e7eee9;
+  background: #f7faf7;
+  color: #64776c;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.catalogueTable td {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid #edf1ee;
+  color: #617168;
+  font-size: 0.87rem;
+}
+
+.catalogueTable tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.catalogueTable tbody tr:hover {
+  background: #fbfdfb;
+}
+
+.catalogueBook {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 200px;
+  color: #234537;
+}
+
+.catalogueBook img,
+.catalogueNoCover {
+  display: block;
+  width: 42px;
+  height: 54px;
+  flex: 0 0 auto;
+  border-radius: 4px;
+  background: #edf3ee;
+  object-fit: cover;
+}
+
+.catalogueNoCover {
+  display: grid;
+  place-items: center;
+  color: #718b7b;
+  font-size: 0.58rem;
+}
+
+.cataloguePrice {
+  color: #284f3c !important;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.catalogueAction {
+  text-align: right;
+}
+
+.adminDeleteButton {
+  padding: 0.42rem 0.7rem;
+  border: 1px solid #ecd8d5;
+  border-radius: 6px;
+  background: #fff;
+  color: #a63e36;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.adminDeleteButton:hover:not(:disabled) {
+  background: #fff4f2;
+}
+
+.adminDeleteButton:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.catalogueEmpty {
+  padding: 3.5rem 1rem;
+  border: 1px dashed #d4e2d8;
+  border-radius: 10px;
+  background: #fff;
+  color: #718078;
+  text-align: center;
+}
+
+.catalogueEmpty h2 {
+  margin: 0 0 0.4rem;
+  color: #234537;
+  font-size: 1.15rem;
+}
+
+.catalogueEmpty p {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.catalogueError {
+  margin-bottom: 1rem;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 520px) {
+  .catalogueHeader {
+    align-items: flex-start;
+  }
+}

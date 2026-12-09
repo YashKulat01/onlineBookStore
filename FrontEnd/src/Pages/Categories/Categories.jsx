@@ -1,4 +1,3 @@
-import React, { useMemo, useState } from 'react'
 import '../Categories/Categories.css';
 import Sidebar from '../../Components/Categories/SideBar/SideBar';
 import Card from '../../Components/Card/Card';
@@ -19,57 +18,20 @@ const books = [
 ];
 
 export default function Categories() {
-  const [filters, setFilters] = useState({
-    categories: [],
-    priceRanges: [],
-    rating: null,
-    availability: [],
-  });
-  const [sortBy, setSortBy] = useState('featured');
-
-  const visibleBooks = useMemo(() => {
-    let result = books.filter((book) => {
-      if (filters.categories.length && !filters.categories.includes(book.category)) return false;
-      if (filters.priceRanges.length) {
-        const inSelectedRange = filters.priceRanges.some((range) => {
-          if (range === '₹0 – ₹200') return book.price >= 0 && book.price < 200;
-          if (range === '₹200 – ₹400') return book.price >= 200 && book.price < 400;
-          if (range === '₹400 – ₹600') return book.price >= 400 && book.price < 600;
-          if (range === '₹600 – ₹1000') return book.price >= 600 && book.price <= 1000;
-          return false;
-        });
-        if (!inSelectedRange) return false;
-      }
-      if (filters.rating && book.rating < filters.rating) return false;
-      if (filters.availability.length) {
-        const matchesAvailability = filters.availability.some((item) =>
-          item === 'In Stock' ? book.inStock : !book.inStock
-        );
-        if (!matchesAvailability) return false;
-      }
-      return true;
-    });
-
-    if (sortBy === 'price-low') result = [...result].sort((a, b) => a.price - b.price);
-    if (sortBy === 'price-high') result = [...result].sort((a, b) => b.price - a.price);
-    if (sortBy === 'rating') result = [...result].sort((a, b) => b.rating - a.rating);
-    return result;
-  }, [filters, sortBy]);
-
   return (
     <main className="categories-page">
       <div className="categories-layout">
-        <Sidebar onFiltersChange={setFilters} />
+        <Sidebar />
 
         <section className="book-listing">
           <div className="listing-header">
             <div>
               <h1>All Books</h1>
-              <p className="results-count">{visibleBooks.length} books found</p>
+              <p className="results-count">{books.length} books found</p>
             </div>
             <label className="sort-control">
               <span>Sort by</span>
-              <select value={sortBy} onChange={(event) => setSortBy(event.target.value)}>
+              <select defaultValue="featured">
                 <option value="featured">Featured</option>
                 <option value="price-low">Price: Low to High</option>
                 <option value="price-high">Price: High to Low</option>
@@ -78,18 +40,11 @@ export default function Categories() {
             </label>
           </div>
 
-          {visibleBooks.length ? (
-            <div className="book-grid">
-              {visibleBooks.map((book) => (
-                <Card key={book.title} {...book} variant="listing" />
-              ))}
-            </div>
-          ) : (
-            <div className="empty-results">
-              <h2>No books found</h2>
-              <p>Try clearing one or more filters.</p>
-            </div>
-          )}
+          <div className="book-grid">
+            {books.map((book) => (
+              <Card key={book.title} {...book} variant="listing" />
+            ))}
+          </div>
         </section>
       </div>
     </main>

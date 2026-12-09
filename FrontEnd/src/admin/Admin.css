@@ -1,0 +1,61 @@
+.adminLayout {
+  min-height: 100vh;
+  background: #f3f6f3;
+}
+
+.adminContent {
+  display: flex;
+  min-height: calc(100vh - 72px);
+  position: relative;
+}
+
+.adminMain {
+  flex: 1;
+  min-width: 0;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 2rem clamp(1.25rem, 3vw, 3rem);
+  overflow-x: auto;
+}
+
+.adminSidebarBackdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 40;
+  top: 72px;
+}
+
+.adminSidebarBackdrop[aria-hidden="true"] {
+  pointer-events: none;
+  opacity: 0;
+}
+
+@media (max-width: 900px) {
+  .adminMain {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .adminMain {
+    padding: 1rem;
+  }
+
+  .adminSidebarBackdrop {
+    display: block;
+    transition: opacity 0.2s ease;
+  }
+
+  .adminSidebarBackdrop[aria-hidden="true"] {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+}
+
+@media (max-width: 480px) {
+  .adminMain {
+    padding: 0.75rem;
+  }
+}
