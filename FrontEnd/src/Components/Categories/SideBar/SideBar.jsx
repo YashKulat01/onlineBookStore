@@ -1,112 +1,83 @@
+import { useState } from "react";
 import "./SideBar.css";
 
 const categories = [
-  "Fiction",
-  "Non Fiction",
-  "Self Help",
-  "Science Fiction",
-  "Biography",
-  "Children",
-  "Business",
-  "Technology",
+  ["BOOKCATE_FICTION", "Fiction"],
+  ["BOOKCATE_NONFICTION", "Non Fiction"],
+  ["BOOKCATE_SCIFICTION", "Science Fiction"],
+  ["BOOKCATE_FANTASY", "Fantasy"],
+  ["BOOKCATE_HORROR", "Horror"],
+  ["BOOKCATE_HISTORY", "History"],
+  ["BOOKCATE_SCITECH", "Science & Technology"],
+  ["BOOKCATE_COMPPROG", "Computer & Programming"],
+  ["BOOKCATE_BIOAUTOBIO", "Biography & Autobiography"],
+  ["BOOKCATE_BUSINESSMNG", "Business & Management"],
+  ["BOOKCATE_COMICS", "Comics"],
+  ["BOOKCATE_RELIGION", "Religion"],
+  ["BOOKCATE_CHILDREN", "Children"],
 ];
+const priceRanges = ["₹0 – ₹200", "₹200 – ₹400", "₹400 – ₹600", "₹600 – ₹1000"];
 
-const priceRanges = [
-  { label: "₹0 – ₹200", min: 0, max: 200 },
-  { label: "₹200 – ₹400", min: 200, max: 400 },
-  { label: "₹400 – ₹600", min: 400, max: 600 },
-  { label: "₹600 – ₹1000", min: 600, max: 1000 },
-];
+export default function Sidebar({ onFiltersChange }) {
+  const [selectedCategories, setSelectedCategories] = useState([]);
+  const [selectedPrices, setSelectedPrices] = useState([]);
 
-const ratings = [4, 3, 2, 1];
+  const toggle = (value, values) => (
+    values.includes(value) ? values.filter((item) => item !== value) : [...values, value]
+  );
 
-export default function Sidebar() {
+  const changeCategories = (value) => {
+    const next = toggle(value, selectedCategories);
+    setSelectedCategories(next);
+    onFiltersChange?.({ categories: next, priceRanges: selectedPrices });
+  };
+
+  const changePrices = (value) => {
+    const next = toggle(value, selectedPrices);
+    setSelectedPrices(next);
+    onFiltersChange?.({ categories: selectedCategories, priceRanges: next });
+  };
+
+  const clearFilters = () => {
+    setSelectedCategories([]);
+    setSelectedPrices([]);
+    onFiltersChange?.({ categories: [], priceRanges: [] });
+  };
+
   return (
     <aside className="category-sidebar">
-      <div className="sidebar-heading">
-        <h2>Categories</h2>
-      </div>
-
+      <div className="sidebar-heading"><h2>Categories</h2></div>
       <div className="filter-section">
-        {categories.map((category) => (
-          <label className="filter-option" key={category}>
+        {categories.map(([value, label]) => (
+          <label className="filter-option" key={value}>
             <input
               type="checkbox"
-              name="category"
+              checked={selectedCategories.includes(value)}
+              onChange={() => changeCategories(value)}
             />
-            <span>{category}</span>
+            <span>{label}</span>
           </label>
         ))}
       </div>
-
       <div className="filter-divider" />
-
       <div className="filter-section">
         <h3>Price Range</h3>
-
         {priceRanges.map((range) => (
-          <label className="filter-option" key={range.label}>
+          <label className="filter-option" key={range}>
             <input
               type="checkbox"
-              name="price"
+              checked={selectedPrices.includes(range)}
+              onChange={() => changePrices(range)}
             />
-            <span>{range.label}</span>
-          </label>
-        ))}
-
-        {/* <div className="price-slider">
-          <input
-            type="range"
-            min="0"
-            max="1000"
-            step="50"
-            value={maxPrice}
-            onChange={(e) => setMaxPrice(Number(e.target.value))}
-          />
-
-          <div className="price-labels">
-            <span>₹0</span>
-            <span>₹{maxPrice}</span>
-          </div>
-        </div> */}
-      </div>
-
-      <div className="filter-divider" />
-
-      <div className="filter-section">
-        <h4>Ratings</h4>
-
-        {ratings.map((rating) => (
-          <label className="filter-option" key={rating}>
-            <input
-              type="checkbox"
-              name="rating"
-            />
-
-            <span>
-              {rating} ★ & above
-            </span>
+            <span>{range}</span>
           </label>
         ))}
       </div>
-
-      <div className="filter-divider" />
-
-      <div className="filter-section">
-        <h4>Availability</h4>
-
-        {["In Stock", "Out of Stock"].map((item) => (
-          <label className="filter-option" key={item}>
-            <input
-              type="checkbox"
-              name="availability"
-            />
-            <span>{item}</span>
-          </label>
-        ))}
-      </div>
-
-      <button type="button" className="clear-filters">
+      <button
+        type="button"
+        className="clear-filters"
+        onClick={clearFilters}
+      >
         Clear All Filters
       </button>
     </aside>

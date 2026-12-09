@@ -1,8 +1,52 @@
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import './Auth.css';
+import { api, getErrorMessage } from '../../api';
+import { useAuth } from '../../AuthContext';
 
 export default function Auth({ mode = 'login' }) {
     const isLogin = mode === 'login';
+    const navigate = useNavigate();
+    const location = useLocation();
+    const { signIn } = useAuth();
+    const [showPassword, setShowPassword] = useState(false);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState('');
+    const [success, setSuccess] = useState(location.state?.message || '');
+
+    const handleSubmit = async (event) => {
+        event.preventDefault();
+        setError('');
+        setSuccess('');
+        setLoading(true);
+        const values = Object.fromEntries(new FormData(event.currentTarget));
+
+        try {
+            if (isLogin) {
+                const { data } = await api.post('/auth/login', {
+                    email: values.email,
+                    password: values.password,
+                });
+                if (!data.token || !data.userDto) throw new Error('The server returned an invalid login response.');
+                signIn(data.token, data.userDto);
+                const role = data.userDto.role?.roleName;
+                navigate(role === 'ROLE_ADMIN' || role === 'ADMIN' ? '/admin/books' : '/');
+            } else {
+                await api.post('/users/register', {
+                    name: values.name,
+                    email: values.email,
+                    password: values.password,
+                    phoneNo: values.phoneNo,
+                });
+                navigate('/login', { state: { message: 'Your account was created. Sign in to continue.' } });
+            }
+        } catch (requestError) {
+            setError(getErrorMessage(requestError, isLogin ? 'Could not sign in.' : 'Could not create your account.'));
+        } finally {
+            setLoading(false);
+        }
+    };
+
     return (
         <main className="auth-page">
             <section className="auth-card" aria-label={isLogin ? 'Login' : 'Register'}>
@@ -46,7 +90,7 @@ export default function Auth({ mode = 'login' }) {
                         <Link className={isLogin ? 'active' : ''} to="/login">Login</Link>
                     </nav>
 
-                    <form className="auth-form">
+                    <form className="auth-form" onSubmit={handleSubmit}>
                         <h1>{isLogin ? 'Welcome Back' : 'Create Account'}</h1>
 
                         {!isLogin && (
@@ -61,9 +105,12 @@ export default function Auth({ mode = 'login' }) {
                                 <span>Phone Number</span>
                                 <input
                                     type="tel"
-                                    name="phone"
+                                    name="phoneNo"
                                     placeholder="Enter your phone number"
                                     autoComplete="tel"
+                                    inputMode="numeric"
+                                    pattern="[0-9]{10}"
+                                    maxLength={10}
                                     required
                                 />
                             </label>
@@ -78,7 +125,7 @@ export default function Auth({ mode = 'login' }) {
                             <span>Password</span>
                             <div className="password-field">
                                 <input
-                                    type="password"
+                                    type={showPassword ? 'text' : 'password'}
                                     name="password"
                                     placeholder="Enter your password"
                                     minLength={6}
@@ -86,9 +133,10 @@ export default function Auth({ mode = 'login' }) {
                                 />
                                 <button
                                     type="button"
-                                    aria-label="Show password"
+                                    onClick={() => setShowPassword((visible) => !visible)}
+                                    aria-label={showPassword ? 'Hide password' : 'Show password'}
                                 >
-                                    Show
+                                    {showPassword ? 'Hide' : 'Show'}
                                 </button>
                             </div>
                         </label>
@@ -103,8 +151,10 @@ export default function Auth({ mode = 'login' }) {
                             </div>
                         )}
 
-                        <button type="submit" className="auth-submit">
-                            {isLogin ? 'Login' : 'Create Account'}
+                        {error && <p className="auth-status error" role="alert">{error}</p>}
+                        {success && <p className="auth-status" role="status">{success}</p>}
+                        <button type="submit" className="auth-submit" disabled={loading}>
+                            {loading ? 'Please wait...' : isLogin ? 'Login' : 'Create Account'}
                         </button>
 
                     </form>

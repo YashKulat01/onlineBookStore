@@ -1,5 +1,12 @@
 # React + Vite
 
+## Backend connection
+
+The frontend connects to the Spring Boot API at `http://localhost:8082` by default.
+Set `VITE_API_BASE_URL` in a local `.env` file to override the API origin, for example
+`VITE_API_BASE_URL=http://localhost:8082`. Start the backend and its configured
+database before using authentication, catalogue management, cart, checkout, or orders.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

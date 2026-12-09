@@ -13,6 +13,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.book_next.dtos.CartDTO;
@@ -60,6 +61,12 @@ public class CartController {
 	public ResponseEntity<CartDTO> removeFromCart(@RequestParam Integer userId, @RequestParam Integer bookId){
 		
 		return ResponseEntity.ok(cartService.removeFromCart(userId, bookId));
+	}
+
+	@PutMapping("/update_quantity")
+	public ResponseEntity<CartDTO> updateItemQuantity(@RequestParam Integer userId, @RequestParam Integer bookId,
+			@RequestParam Integer quantity) {
+		return ResponseEntity.ok(cartService.updateItemQuantity(userId, bookId, quantity));
 	}
 	
 	@DeleteMapping("clr_cart/{id}")

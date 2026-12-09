@@ -101,6 +101,16 @@
     cursor: not-allowed;
 }
 
+.cart-feedback {
+    margin: 8px 0 0;
+    color: #a63e36;
+    font-size: 11px;
+}
+
+.cart-feedback.success {
+    color: #08775b;
+}
+
 .book-price {
     color: #08775b;
     font-size: 13px;

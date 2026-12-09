@@ -1,13 +1,19 @@
 import { Link } from "react-router-dom";
+import { useAuth } from "../../../AuthContext";
 import "./NavBar.css";
 
-export default function NavBar() {
+export default function NavBar({ isSidebarOpen, onMenuClick }) {
+  const { signOut } = useAuth();
+
   return (
     <header className="navbar">
       <button
         type="button"
         className="navbarMenuBtn"
-        aria-label="Menu"
+        onClick={onMenuClick}
+        aria-label={isSidebarOpen ? "Close menu" : "Open menu"}
+        aria-expanded={isSidebarOpen}
+        aria-controls="admin-sidebar"
       >
         <span />
         <span />
@@ -23,7 +29,7 @@ export default function NavBar() {
       <span className="navbarTitle">Store administration</span>
       <div className="navbarRight">
         <Link to="/" className="storefrontLink">View storefront</Link>
-        <button type="button" className="logoutBtn">
+        <button type="button" className="logoutBtn" onClick={signOut}>
           Logout
         </button>
       </div>

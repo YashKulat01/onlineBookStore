@@ -95,7 +95,7 @@ public class CartServiceImpl implements CartService {
 	@Override
 	public CartDTO removeFromCart(Integer userId, Integer bookId) {
 		
-		Cart cart = cartRepository.findById(userId).orElseThrow(() -> new NotFoundException("Cart not found !!"));
+		Cart cart = cartRepository.findByUserId(userId).orElseThrow(() -> new NotFoundException("Cart not found !!"));
 		
 		cart.getItems().removeIf(t -> t.getBook().getBookId().equals(bookId));
 		
@@ -104,6 +104,24 @@ public class CartServiceImpl implements CartService {
 		Cart savedCart = cartRepository.save(cart);
 		
 		return modelMapper.map(savedCart, CartDTO.class);
+	}
+
+	@Override
+	public CartDTO updateItemQuantity(Integer userId, Integer bookId, Integer quantity) {
+		if (quantity == null || quantity < 1) {
+			throw new IllegalArgumentException("Quantity must be at least one.");
+		}
+
+		Cart cart = cartRepository.findByUserId(userId).orElseThrow(() -> new NotFoundException("Cart not found !!"));
+		CartItems item = cart.getItems().stream()
+				.filter(cartItem -> cartItem.getBook().getBookId().equals(bookId))
+				.findFirst()
+				.orElseThrow(() -> new NotFoundException("Book not found in cart !!"));
+
+		item.setQuantity(quantity);
+		item.setPrice(quantity * item.getBook().getBookPrice());
+		cart.setTotalPrice(cart.getItems().stream().mapToDouble(CartItems::getPrice).sum());
+		return modelMapper.map(cartRepository.save(cart), CartDTO.class);
 	}
 
 	@Override

@@ -17,6 +17,7 @@ public interface CartService {
 	CartDTO getCartByUserId(Integer userId);
 	
 	CartDTO removeFromCart(Integer userId, Integer bookId);
+	CartDTO updateItemQuantity(Integer userId, Integer bookId, Integer quantity);
 	
 	void clearCart(Integer userId);
 	

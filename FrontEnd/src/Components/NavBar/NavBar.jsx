@@ -1,7 +1,10 @@
 import { Link, NavLink } from 'react-router-dom'
+import { useAuth } from '../../AuthContext'
 import './NavBar.css'
 
 export default function NavBar() {
+    const { user, signOut } = useAuth()
+
     return (
         <header className="site-header">
             <div className="header-top">
@@ -24,7 +27,14 @@ export default function NavBar() {
                                 <path d="M3 4h2l2.2 11h11.3l1.8-8H7" />
                             </svg>
                         </Link>
-                        <Link to="/login" className="login-btn">Login / Sign Up</Link>
+                        {user ? (
+                            <>
+                                <Link to="/orders" className="login-btn">My Orders</Link>
+                                <button type="button" className="login-btn" onClick={signOut}>Sign Out</button>
+                            </>
+                        ) : (
+                            <Link to="/login" className="login-btn">Login / Sign Up</Link>
+                        )}
                     </div>
                 </div>
             </div>

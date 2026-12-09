@@ -1,49 +1,73 @@
+import { useCallback, useEffect, useState } from "react";
+import { api, getErrorMessage, getImageUrl } from "../../../api";
+import { useAuth } from "../../../AuthContext";
 import "./List.css";
 
-const books = [
-  { title: "Atomic Habits", author: "James Clear", category: "Self Help", price: "299.00" },
-  { title: "The Psychology of Money", author: "Morgan Housel", category: "Business", price: "349.00" },
-  { title: "Dune", author: "Frank Herbert", category: "Science Fiction", price: "492.00" },
-];
-
 export default function BookList() {
+  const { isAdmin } = useAuth();
+  const [books, setBooks] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [deletingId, setDeletingId] = useState(null);
+  const [error, setError] = useState("");
+
+  const loadBooks = useCallback(async () => {
+    setLoading(true);
+    setError("");
+    try {
+      const { data } = await api.get("/book/get_books");
+      setBooks(Array.isArray(data) ? data : []);
+    } catch (requestError) {
+      setError(getErrorMessage(requestError, "Could not load the book catalogue."));
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => { loadBooks(); }, [loadBooks]);
+
+  const handleDelete = async (book) => {
+    if (!isAdmin) {
+      setError("Sign in with an administrator account to remove books.");
+      return;
+    }
+    if (!window.confirm(`Remove "${book.bookTitle}" from the catalogue?`)) return;
+    setDeletingId(book.bookId);
+    setError("");
+    try {
+      await api.delete(`/book/del_book/${encodeURIComponent(book.bookTitle)}`);
+      setBooks((current) => current.filter((item) => item.bookId !== book.bookId));
+    } catch (requestError) {
+      setError(getErrorMessage(requestError, "Could not remove this book."));
+    } finally {
+      setDeletingId(null);
+    }
+  };
+
   return (
     <section className="bookAdminPage cataloguePage">
       <header className="adminPageHeader catalogueHeader">
-        <div>
-          <p className="adminEyebrow">Catalogue</p>
-          <h1>Book catalogue</h1>
-          <p>Manage the books currently available in your store.</p>
-        </div>
-        <span className="catalogueCount">{books.length} books</span>
+        <div><p className="adminEyebrow">Catalogue</p><h1>Book catalogue</h1><p>Manage the books currently available in your store.</p></div>
+        <span className="catalogueCount">{books.length} {books.length === 1 ? "book" : "books"}</span>
       </header>
-
-      <div className="catalogueTableWrap">
-        <table className="catalogueTable">
-          <thead>
-            <tr>
-              <th scope="col">Book</th>
-              <th scope="col">Author</th>
-              <th scope="col">Category</th>
-              <th scope="col">Price</th>
-              <th scope="col"><span className="visuallyHidden">Actions</span></th>
-            </tr>
-          </thead>
-          <tbody>
-            {books.map((book) => (
-              <tr key={book.title}>
-                <td><strong>{book.title}</strong></td>
-                <td>{book.author}</td>
-                <td>{book.category}</td>
-                <td className="cataloguePrice">₹{book.price}</td>
-                <td className="catalogueAction">
-                  <button type="button" className="adminDeleteButton">Remove</button>
-                </td>
+      {error && <p className="adminFormMessage error catalogueError" role="alert">{error}</p>}
+      {loading ? <div className="catalogueEmpty" role="status">Loading books...</div> : books.length === 0 ? (
+        <div className="catalogueEmpty"><h2>Your catalogue is empty</h2><p>Add your first book to start building the collection.</p></div>
+      ) : (
+        <div className="catalogueTableWrap">
+          <table className="catalogueTable">
+            <thead><tr><th scope="col">Book</th><th scope="col">Author</th><th scope="col">Category</th><th scope="col">Price</th><th scope="col"><span className="visuallyHidden">Actions</span></th></tr></thead>
+            <tbody>{books.map((book) => (
+              <tr key={book.bookId}>
+                <td><div className="catalogueBook">{book.bookImage && <img src={getImageUrl(book.bookImage)} alt="" />}<strong>{book.bookTitle}</strong></div></td>
+                <td>{book.bookAuthor || "-"}</td>
+                <td>{(book.bookCategory || "").replace(/^BOOKCATE_/, "").replace(/_/g, " ") || "-"}</td>
+                <td className="cataloguePrice">₹{Number(book.bookPrice || 0).toFixed(2)}</td>
+                <td className="catalogueAction"><button type="button" className="adminDeleteButton" onClick={() => handleDelete(book)} disabled={deletingId !== null}>{deletingId === book.bookId ? "Removing..." : "Remove"}</button></td>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+            ))}</tbody>
+          </table>
+        </div>
+      )}
     </section>
   );
 }
