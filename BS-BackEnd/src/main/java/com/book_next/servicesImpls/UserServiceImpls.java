@@ -7,6 +7,7 @@ import java.util.List;
 
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.book_next.dtos.UserDTO;
@@ -34,11 +35,15 @@ public class UserServiceImpls implements UserService {
 	@Autowired
 	private ModelMapper modelMapper;
 
+	@Autowired
+	private PasswordEncoder passwordEncoder;
+
 //	REGISTER USER SECTION---------------------------------------------------------------------
 	@Override
 	public UserDTO registerUser(UserDTO userDTO) {
 
 		User user = modelMapper.map(userDTO, User.class);
+		user.setPassword(passwordEncoder.encode(userDTO.getPassword()));
 
 		Role role = roleRepository.findByRoleName(AppRole.ROLE_USER)
 				.orElseThrow(() -> new NotFoundException("Role Not Found !!"));
