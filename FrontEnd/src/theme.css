@@ -1,0 +1,319 @@
+:root {
+  color-scheme: light;
+  --green: #198754;
+  --green-dark: #146c43;
+  --green-light: #e9f5ee;
+  --white: #ffffff;
+  --text: #212529;
+  --muted: #6c757d;
+  --border: #dee2e6;
+  --page: #f8f9fa;
+  --error: #b02a37;
+}
+
+body {
+  background: var(--white);
+  color: var(--text);
+  font-family: Arial, "Segoe UI", sans-serif;
+}
+
+a {
+  color: var(--green);
+}
+
+a:hover {
+  color: var(--green-dark);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--green);
+  outline-color: var(--green-light);
+}
+
+.auth-form input:focus,
+.form-grid input:focus,
+.form-grid select:focus,
+.bookFormFields input:focus,
+.bookFormFields select:focus,
+.bookFormFields textarea:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px var(--green-light);
+}
+
+.site-header,
+.header-sub,
+.navbar,
+.sidebar,
+.checkout-section,
+.checkout-summary,
+.cart-item,
+.continue-block,
+.summary-block,
+.order-card,
+.adminOrderCard,
+.catalogueTableWrap,
+.bookForm,
+.featured-card,
+.benefit-card,
+.book-card {
+  background: var(--white);
+}
+
+.header-top,
+.site-footer {
+  background: var(--green);
+}
+
+.brand,
+.brand:hover,
+.cart-btn,
+.login-btn {
+  color: var(--white);
+}
+
+.login-btn {
+  border-color: var(--white);
+}
+
+.login-btn:hover {
+  background: var(--white);
+  color: var(--green);
+}
+
+.sub-inner a:hover,
+.sub-inner a.active,
+.navbarBrand,
+.section-head a,
+.filter-option:hover,
+.checkout-heading a,
+.book-price,
+.featured-price,
+.cart-item-info strong,
+.continue-block a,
+.order-total strong,
+.checkout-totals .checkout-total strong,
+.delivery-price,
+.auth-tabs a.active,
+.password-field button,
+.forgot-button {
+  color: var(--green);
+}
+
+.filter-option input,
+.price-slider input[type="range"],
+.remember-option input {
+  accent-color: var(--green);
+}
+
+.navbarBrand svg {
+  stroke: var(--green);
+}
+
+.home-hero,
+.auth-illustration,
+.book-card-cover,
+.featured-cover,
+.benefit-icon,
+.catalogueBook img,
+.catalogueNoCover,
+.adminOrderHeader,
+.catalogueTable th,
+.adminOrderStatus {
+  background: var(--green-light);
+}
+
+.hero-copy h1 span,
+.benefit-icon,
+.adminEyebrow,
+.catalogueCount,
+.catalogueBook,
+.cataloguePrice,
+.sidebarOption.active,
+.sidebarOption:hover {
+  color: var(--green);
+}
+
+.sidebarOption.active,
+.sidebarOption:hover {
+  background: var(--green-light);
+}
+
+.book-card-cart,
+.checkout-button,
+.place-order-button,
+.auth-submit,
+.shop-now,
+.adminPrimaryButton,
+.about-hero-link,
+.about-bottom-link,
+.contact-hero-link,
+.contact-bottom-button,
+.promo-row button,
+.empty-cart a {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--white);
+}
+
+.book-card-cart:hover:not(:disabled),
+.checkout-button:hover,
+.place-order-button:hover,
+.auth-submit:hover,
+.shop-now:hover,
+.adminPrimaryButton:hover:not(:disabled),
+.about-hero-link:hover,
+.about-bottom-link:hover,
+.contact-hero-link:hover,
+.contact-bottom-button:hover,
+.promo-row button:hover,
+.clear-filters:hover {
+  background: var(--green-dark);
+  color: var(--white);
+}
+
+.clear-filters {
+  border-color: var(--green);
+  background: var(--white);
+  color: var(--green);
+}
+
+.clear-filters:hover {
+  border-color: var(--green-dark);
+}
+
+.auth-form input,
+.form-grid input,
+.form-grid select,
+.bookFormFields input,
+.bookFormFields select,
+.bookFormFields textarea,
+.promo-row input,
+.sort-control select {
+  border-color: var(--border);
+  background: var(--white);
+  color: var(--text);
+}
+
+.auth-tabs a.active,
+.order-tabs button.active {
+  border-bottom-color: var(--green);
+  color: var(--green);
+}
+
+.order-status.delivered,
+.order-status.shipped,
+.order-status.processing,
+.order-status.pending_payment,
+.adminOrderStatus.placed,
+.adminOrderStatus.pending_payment,
+.adminOrderStatus.confirmed,
+.adminOrderStatus.preparing,
+.adminOrderStatus.delivered {
+  background: var(--green-light);
+  color: var(--green-dark);
+}
+
+.about-page,
+.contact-page {
+  --black: var(--text);
+  --white: #ffffff;
+  --green: #198754;
+  --dark-green: #146c43;
+  --grey: #6c757d;
+}
+
+.about-bottom,
+.contact-bottom {
+  background: var(--page);
+  color: var(--text);
+}
+
+.contact-details,
+.contact-details-list,
+.contact-detail-item,
+.contact-detail-item:nth-child(odd),
+.faq-list,
+.faq-item,
+.about-intro,
+.purpose-items,
+.purpose-item,
+.benefits-list,
+.benefits-list article {
+  border-color: var(--border);
+}
+
+.stem,
+.leaf,
+.book-stack-three {
+  background: var(--green);
+}
+
+.pot,
+.book-stack-two {
+  background: #b7dfc8;
+}
+
+.book-stack-one {
+  background: var(--green-dark);
+}
+
+.adminLayout {
+  background: var(--page);
+}
+
+.navbarMenuBtn:hover {
+  background: var(--green-light);
+}
+
+.navbarMenuBtn span {
+  background: var(--green);
+}
+
+.navbar .logoutBtn,
+.storefrontLink {
+  border-color: var(--border);
+  background: var(--green-light);
+  color: var(--green-dark);
+}
+
+.navbar .logoutBtn:hover,
+.storefrontLink:hover {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--white);
+}
+
+.adminFormMessage.success {
+  border-color: #b7dfc8;
+  background: var(--green-light);
+  color: var(--green-dark);
+}
+
+.auth-status,
+.cart-feedback.success {
+  color: var(--green);
+}
+
+.auth-status.error,
+.cart-feedback,
+.adminFormMessage.error,
+.adminDeleteButton,
+.adminCancelButton {
+  color: var(--error);
+}
+
+.site-footer,
+.footer-column > a,
+.footer-bottom p,
+.footer-legal a {
+  color: var(--white);
+}

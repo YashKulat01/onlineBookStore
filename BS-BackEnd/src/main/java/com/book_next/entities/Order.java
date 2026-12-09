@@ -11,6 +11,7 @@ import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -43,6 +44,7 @@ public class Order {
 	private Double totalAmount;
 	
 	@Enumerated(EnumType.STRING)
+	@Column(name = "order_status", length = 32, columnDefinition = "varchar(32)")
 	private OrderStatus orderStatus;
 	
 	private LocalDateTime orderDate;
