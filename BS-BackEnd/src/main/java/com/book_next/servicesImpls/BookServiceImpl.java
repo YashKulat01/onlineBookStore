@@ -73,7 +73,7 @@ public class BookServiceImpl implements BookService {
 	@Override
 	public List<BookDTO> getBooksByCategory(BookCategory bookCategory) {
 
-		return bookRepository.findByCategory_BookCategory(bookCategory).stream()
+		return bookRepository.findByCategory_BookCategoryAndDeletedFalse(bookCategory).stream()
 				.map(t -> modelMapper.map(t, BookDTO.class)).toList();
 	}
 // -----------------------------------------------------------------------------------------------
@@ -82,7 +82,7 @@ public class BookServiceImpl implements BookService {
 	@Override
 	public List<BookDTO> getAllBooks() {
 
-		return bookRepository.findAll().stream().map(t -> modelMapper.map(t, BookDTO.class)).toList();
+		return bookRepository.findByDeletedFalse().stream().map(t -> modelMapper.map(t, BookDTO.class)).toList();
 	}
 // -----------------------------------------------------------------------------------------------
 
@@ -91,10 +91,11 @@ public class BookServiceImpl implements BookService {
 	@Transactional
 	public void deleteBook(String bookName) {
 
-		Book removedBook = bookRepository.findByBookTitle(bookName)
+		Book removedBook = bookRepository.findByBookTitleAndDeletedFalse(bookName)
 				.orElseThrow(() -> new NotFoundException("Book not found !!"));
 
-		bookRepository.delete(removedBook);
+		removedBook.setDeleted(true);
+		bookRepository.save(removedBook);
 	}
 // -----------------------------------------------------------------------------------------------
 
@@ -103,6 +104,9 @@ public class BookServiceImpl implements BookService {
 	public BookDTO getBookById(int id) {
 
 		Book book = bookRepository.findById(id).orElseThrow(() -> new NotFoundException("Book Not found !!"));
+		if (book.isDeleted()) {
+			throw new NotFoundException("Book Not found !!");
+		}
 		
 		return modelMapper.map(book, BookDTO.class);
 	}

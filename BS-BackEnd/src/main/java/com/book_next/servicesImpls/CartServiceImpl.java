@@ -46,6 +46,9 @@ public class CartServiceImpl implements CartService {
 		User user = userRepository.findById(userId).orElseThrow(() -> new NotFoundException("User not found !"));
 
 		Book book = bookRepository.findById(bookId).orElseThrow(() -> new NotFoundException("Book not found !"));
+		if (book.isDeleted()) {
+			throw new NotFoundException("Book not found !");
+		}
 
 		Cart cart = cartRepository.findByUserId(userId).orElseGet(() -> {
 			Cart newCart = new Cart();

@@ -69,6 +69,9 @@ public class OrderServiceImpl implements OrderService{
 		double totalAmt = 0.0;
 		
 		for (CartItems cartItem : cart.getItems()) {
+			if (cartItem.getBook() != null && cartItem.getBook().isDeleted()) {
+				throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "The cart contains a book that is no longer available.");
+			}
 			if (cartItem.getBook() == null || cartItem.getQuantity() == null || cartItem.getQuantity() < 1
 					|| cartItem.getBook().getBookPrice() == null
 					|| !Double.isFinite(cartItem.getBook().getBookPrice())

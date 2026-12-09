@@ -18,9 +18,9 @@ import java.util.Optional;
 
 public interface BookRepository extends JpaRepository<Book, Integer>{
 	
-	List<Book> findByCategory_BookCategory(BookCategory bookCategory);
+	List<Book> findByCategory_BookCategoryAndDeletedFalse(BookCategory bookCategory);
 	
-	Optional<Book> findByBookTitle(String bookTitle);
+	Optional<Book> findByBookTitleAndDeletedFalse(String bookTitle);
 	
 	List<Book> findByDeletedFalse();
 }
