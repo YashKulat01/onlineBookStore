@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import '../Categories/Categories.css';
 import Sidebar from '../../Components/Categories/SideBar/SideBar';
 import Card from '../../Components/Card/Card';
@@ -25,18 +25,20 @@ export default function Categories() {
       .finally(() => setLoading(false));
   }, []);
 
-  const visibleBooks = useMemo(() => {
-    let result = books.filter((book) => {
+  const visibleBooks = books
+    .filter((book) => {
       const price = Number(book.bookPrice || 0);
-      const categoryMatches = !filters.categories.length || filters.categories.includes(book.bookCategory);
-      const priceMatches = !filters.priceRanges.length || filters.priceRanges.some((range) => priceRanges[range]?.(price));
-      return categoryMatches && priceMatches;
+      const matchesCategory = !filters.categories.length
+        || filters.categories.includes(book.bookCategory);
+      const matchesPrice = !filters.priceRanges.length
+        || filters.priceRanges.some((range) => priceRanges[range]?.(price));
+      return matchesCategory && matchesPrice;
+    })
+    .sort((a, b) => {
+      if (sortBy === 'price-low') return a.bookPrice - b.bookPrice;
+      if (sortBy === 'price-high') return b.bookPrice - a.bookPrice;
+      return 0;
     });
-
-    if (sortBy === 'price-low') result = [...result].sort((a, b) => a.bookPrice - b.bookPrice);
-    if (sortBy === 'price-high') result = [...result].sort((a, b) => b.bookPrice - a.bookPrice);
-    return result;
-  }, [books, filters, sortBy]);
 
   return (
     <main className="categories-page">

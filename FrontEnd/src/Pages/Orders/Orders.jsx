@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useAuth } from '../../AuthContext'
 import { api, getErrorMessage } from '../../api'
@@ -22,27 +22,29 @@ export default function Orders() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
-  const loadOrders = useCallback(async () => {
-    if (!user) {
-      setLoading(false)
-      return
+  useEffect(() => {
+    const loadOrders = async () => {
+      if (!user) {
+        setOrders([])
+        setLoading(false)
+        return
+      }
+      setError('')
+      try {
+        const { data } = await api.get(`/orders/get_orders/${user.id}`)
+        setOrders(Array.isArray(data) ? data : [])
+      } catch (requestError) {
+        setError(getErrorMessage(requestError, 'Could not load your orders.'))
+      } finally {
+        setLoading(false)
+      }
     }
-    setError('')
-    try {
-      const { data } = await api.get(`/orders/get_orders/${user.id}`)
-      setOrders(Array.isArray(data) ? data : [])
-    } catch (requestError) {
-      setError(getErrorMessage(requestError, 'Could not load your orders.'))
-    } finally {
-      setLoading(false)
-    }
+    loadOrders()
   }, [user])
 
-  useEffect(() => { loadOrders() }, [loadOrders])
-
-  const visibleOrders = useMemo(() => activeTab === 'All Orders'
+  const visibleOrders = activeTab === 'All Orders'
     ? orders
-    : orders.filter((order) => statusNames[order.orderStatus] === activeTab), [activeTab, orders])
+    : orders.filter((order) => statusNames[order.orderStatus] === activeTab)
 
   return (
     <main className="orders-page">

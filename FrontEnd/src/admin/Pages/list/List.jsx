@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { api, getErrorMessage, getImageUrl } from "../../../api";
 import { useAuth } from "../../../AuthContext";
 import { useToast } from "../../../ToastContext";
@@ -12,7 +12,7 @@ export default function BookList() {
   const [deletingId, setDeletingId] = useState(null);
   const [error, setError] = useState("");
 
-  const loadBooks = useCallback(async () => {
+  const loadBooks = async () => {
     setLoading(true);
     setError("");
     try {
@@ -23,9 +23,9 @@ export default function BookList() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  };
 
-  useEffect(() => { loadBooks(); }, [loadBooks]);
+  useEffect(() => { loadBooks(); }, []);
 
   const handleDelete = async (book) => {
     if (!isAdmin) {

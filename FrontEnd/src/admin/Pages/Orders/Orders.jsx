@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { api, getErrorMessage } from "../../../api";
 import { useAuth } from "../../../AuthContext";
 import { useToast } from "../../../ToastContext";
@@ -15,7 +15,7 @@ export default function AdminOrders() {
   const [updatingId, setUpdatingId] = useState(null);
   const [error, setError] = useState("");
 
-  const loadOrders = useCallback(async () => {
+  const loadOrders = async () => {
     setLoading(true);
     setError("");
     try {
@@ -26,9 +26,9 @@ export default function AdminOrders() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  };
 
-  useEffect(() => { loadOrders(); }, [loadOrders]);
+  useEffect(() => { loadOrders(); }, []);
 
   const updateStatus = async (id, action) => {
     setUpdatingId(id);

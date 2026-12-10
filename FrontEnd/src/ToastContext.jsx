@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
+import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import './Toast.css'
 
 const ToastContext = createContext(null)
@@ -23,15 +23,15 @@ export function ToastProvider({ children }) {
   const [toasts, setToasts] = useState([])
   const nextId = useRef(0)
 
-  const showToast = useCallback((message, type = 'success') => {
+  const showToast = (message, type = 'success') => {
     if (!message) return
     const id = ++nextId.current
     setToasts((current) => [...current, { id, message, type }].slice(-4))
-  }, [])
+  }
 
-  const dismissToast = useCallback((id) => {
+  const dismissToast = (id) => {
     setToasts((current) => current.filter((toast) => toast.id !== id))
-  }, [])
+  }
 
   return (
     <ToastContext.Provider value={showToast}>

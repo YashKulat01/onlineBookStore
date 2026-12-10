@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import './Auth.css';
 import { api, getErrorMessage } from '../../api';
@@ -11,13 +11,11 @@ export default function Auth({ mode = 'login' }) {
     const location = useLocation();
     const { signIn } = useAuth();
     const showToast = useToast();
-    const handledLocationMessage = useRef(false);
     const [showPassword, setShowPassword] = useState(false);
     const [loading, setLoading] = useState(false);
 
     useEffect(() => {
-        if (!location.state?.message || handledLocationMessage.current) return;
-        handledLocationMessage.current = true;
+        if (!location.state?.message) return;
         showToast(location.state.message, 'info');
         navigate(location.pathname, { replace: true, state: null });
     }, [location.pathname, location.state, navigate, showToast]);

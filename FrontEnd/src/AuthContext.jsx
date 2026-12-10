@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo, useState } from "react";
+import { createContext, useContext, useState } from "react";
 
 const AuthContext = createContext(null);
 
@@ -13,8 +13,7 @@ function readStoredUser() {
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(readStoredUser);
-
-  const value = useMemo(() => ({
+  const value = {
     user,
     isAdmin: user?.role?.roleName === "ROLE_ADMIN" || user?.role?.roleName === "ADMIN",
     signIn(token, nextUser) {
@@ -27,7 +26,7 @@ export function AuthProvider({ children }) {
       localStorage.removeItem("user");
       setUser(null);
     },
-  }), [user]);
+  };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
