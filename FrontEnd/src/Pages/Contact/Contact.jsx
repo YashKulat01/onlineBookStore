@@ -218,7 +218,7 @@ export default function Contact() {
             to be discovered.
           </p>
 
-          <Link to="/books" className="contact-bottom-button">
+          <Link to="/categories" className="contact-bottom-button">
             Explore our books <span>↗</span>
           </Link>
         </div>
