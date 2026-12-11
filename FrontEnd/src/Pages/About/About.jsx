@@ -25,7 +25,7 @@ export default function About() {
             We bring both a little closer to you.
           </p>
 
-          <Link to="/books" className="about-hero-link">
+          <Link to="/categories" className="about-hero-link">
             Explore our collection <span>↗</span>
           </Link>
 
@@ -85,7 +85,7 @@ export default function About() {
             here.
           </p>
 
-          <Link to="/books" className="about-text-link">
+          <Link to="/categories" className="about-text-link">
             Discover your next book <span>↗</span>
           </Link>
         </div>
@@ -225,7 +225,7 @@ export default function About() {
             Let's find the book you'll love next.
           </p>
 
-          <Link to="/books" className="about-bottom-link">
+          <Link to="/categories" className="about-bottom-link">
             Start exploring <span>↗</span>
           </Link>
         </div>
