@@ -82,6 +82,7 @@ public class OrderServiceImpl implements OrderService{
 			OrderItems items = new OrderItems();
 			
 			items.setBook(cartItem.getBook());
+			items.setBookTitle(cartItem.getBook().getBookTitle());
 			items.setQuantity(cartItem.getQuantity());
 			items.setPrice(cartItem.getBook().getBookPrice());
 			items.setOrder(order);

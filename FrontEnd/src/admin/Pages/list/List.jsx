@@ -32,13 +32,13 @@ export default function BookList() {
       setError("Sign in with an administrator account to remove books.");
       return;
     }
-    if (!window.confirm(`Remove "${book.bookTitle}" from the catalogue?`)) return;
+    if (!window.confirm(`Permanently delete "${book.bookTitle}"? It will be removed from customer carts; past orders will be kept.`)) return;
     setDeletingId(book.bookId);
     setError("");
     try {
       await api.delete(`/book/del_book/${encodeURIComponent(book.bookTitle)}`);
       setBooks((current) => current.filter((item) => item.bookId !== book.bookId));
-      showToast("Book removed from the catalogue.");
+      showToast("Book deleted from the catalogue.");
     } catch (requestError) {
       setError(getErrorMessage(requestError, "Could not remove this book."));
     } finally {
@@ -65,7 +65,7 @@ export default function BookList() {
                 <td>{book.bookAuthor || "-"}</td>
                 <td>{(book.bookCategory || "").replace(/^BOOKCATE_/, "").replace(/_/g, " ") || "-"}</td>
                 <td className="cataloguePrice">₹{Number(book.bookPrice || 0).toFixed(2)}</td>
-                <td className="catalogueAction"><button type="button" className="adminDeleteButton" onClick={() => handleDelete(book)} disabled={deletingId !== null}>{deletingId === book.bookId ? "Removing..." : "Remove"}</button></td>
+                <td className="catalogueAction"><button type="button" className="adminDeleteButton" onClick={() => handleDelete(book)} disabled={deletingId !== null}>{deletingId === book.bookId ? "Deleting..." : "Delete"}</button></td>
               </tr>
             ))}</tbody>
           </table>

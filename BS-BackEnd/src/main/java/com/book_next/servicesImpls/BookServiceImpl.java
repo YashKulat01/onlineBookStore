@@ -15,11 +15,17 @@ import org.springframework.web.server.ResponseStatusException;
 
 import com.book_next.dtos.BookDTO;
 import com.book_next.entities.Book;
+import com.book_next.entities.Cart;
+import com.book_next.entities.CartItems;
 import com.book_next.entities.Category;
+import com.book_next.entities.OrderItems;
 import com.book_next.enums.BookCategory;
 import com.book_next.exceptions.NotFoundException;
 import com.book_next.repositories.BookCategoryRepository;
 import com.book_next.repositories.BookRepository;
+import com.book_next.repositories.CartItemsRepository;
+import com.book_next.repositories.CartRepository;
+import com.book_next.repositories.OrderItemsRepository;
 import com.book_next.services.BookService;
 import com.book_next.services.FileService;
 
@@ -41,6 +47,15 @@ public class BookServiceImpl implements BookService {
 	private BookCategoryRepository bookCategoryRepository;
 
 	@Autowired
+	private CartRepository cartRepository;
+
+	@Autowired
+	private CartItemsRepository cartItemsRepository;
+
+	@Autowired
+	private OrderItemsRepository orderItemsRepository;
+
+	@Autowired
 	private ModelMapper modelMapper;
 
 	@PersistenceContext
@@ -53,6 +68,7 @@ public class BookServiceImpl implements BookService {
 	
 //	ADD BOOK SECTION------------------------------------------------------------------------------
 	@Override
+	@Transactional
 	public BookDTO addBook(BookDTO bookDTO , MultipartFile image) {
 
 		Book book = modelMapper.map(bookDTO, Book.class);
@@ -78,15 +94,7 @@ public class BookServiceImpl implements BookService {
 		book.setCategory(bookCategory);
 
 		if (existingBook.isPresent()) {
-			Book removedBook = existingBook.get();
-			removedBook.setBookTitle(book.getBookTitle());
-			removedBook.setBookAuthor(book.getBookAuthor());
-			removedBook.setBookPublisher(book.getBookPublisher());
-			removedBook.setBookIsbn(book.getBookIsbn());
-			removedBook.setBookDescription(book.getBookDescription());
-			removedBook.setBookPrice(book.getBookPrice());
-			removedBook.setCategory(bookCategory);
-			book = removedBook;
+			permanentlyDeleteBook(existingBook.get());
 		}
 
 		String imgName = fileService.uploadFile(image, path);
@@ -122,11 +130,39 @@ public class BookServiceImpl implements BookService {
 	@Transactional
 	public void deleteBook(String bookName) {
 
-		Book removedBook = bookRepository.findByBookTitleAndDeletedFalse(bookName)
+		Book removedBook = bookRepository.findByBookTitle(bookName)
 				.orElseThrow(() -> new NotFoundException("Book not found !!"));
 
-		removedBook.setDeleted(true);
-		bookRepository.save(removedBook);
+		permanentlyDeleteBook(removedBook);
+	}
+
+	private void permanentlyDeleteBook(Book book) {
+		List<CartItems> cartItems = cartItemsRepository.findByBook_BookId(book.getBookId());
+		for (CartItems cartItem : cartItems) {
+			Cart cart = cartItem.getCart();
+			if (cart == null) {
+				cartItemsRepository.delete(cartItem);
+				continue;
+			}
+			cart.getItems().removeIf(item -> item.getId().equals(cartItem.getId()));
+			cart.setTotalPrice(cart.getItems().stream().mapToDouble(CartItems::getPrice).sum());
+			cartRepository.save(cart);
+		}
+		cartRepository.flush();
+		cartItemsRepository.flush();
+
+		List<OrderItems> orderItems = orderItemsRepository.findByBook_BookId(book.getBookId());
+		for (OrderItems orderItem : orderItems) {
+			if (orderItem.getBookTitle() == null || orderItem.getBookTitle().isBlank()) {
+				orderItem.setBookTitle(book.getBookTitle());
+			}
+			orderItem.setBook(null);
+		}
+		orderItemsRepository.saveAll(orderItems);
+		orderItemsRepository.flush();
+
+		bookRepository.delete(book);
+		bookRepository.flush();
 	}
 // -----------------------------------------------------------------------------------------------
 
