@@ -32,7 +32,7 @@ export default function BookList() {
       setError("Sign in with an administrator account to remove books.");
       return;
     }
-    if (!window.confirm(`Permanently delete "${book.bookTitle}"? It will be removed from customer carts; past orders will be kept.`)) return;
+    if (!window.confirm(`Remove "${book.bookTitle}"?`)) return;
     setDeletingId(book.bookId);
     setError("");
     try {
