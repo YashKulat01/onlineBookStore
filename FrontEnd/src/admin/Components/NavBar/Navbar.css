@@ -11,10 +11,10 @@ header.navbar {
   width: 100%;
   box-sizing: border-box;
 
-  background: #065c47 !important;
-  background-color: #065c47 !important;
+  background: #198754 !important;
+  background-color: #198754 !important;
 
-  border-bottom: 1px solid #08775b;
+  border-bottom: 1px solid #146c43;
   position: sticky;
   top: 0;
   z-index: 100;
@@ -47,7 +47,7 @@ header.navbar .navbarMenuBtn span {
   display: block;
   width: 22px;
   height: 2px;
-  background: #d7efe4;
+  background: #ffffff;
   border-radius: 1px;
 }
 
@@ -66,12 +66,12 @@ header.navbar .navbarBrand {
 }
 
 header.navbar .navbarBrand span {
-  color: #b9abab !important;
+  color: #ffffff !important;
   
 }
 
 header.navbar .navbarBrand:hover {
-  color: #d7efe4 !important;
+  color: #ffffff !important;
 }
 
 header.navbar .navbarBrand svg {
@@ -79,7 +79,7 @@ header.navbar .navbarBrand svg {
   height: 25px;
   fill: none;
   color: #ffffff !important;
-  stroke: #d7efe4;
+  stroke: #ffffff;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 1.7;
@@ -99,7 +99,7 @@ header.navbar .navbarRight {
 header.navbar .navbarTitle {
   font-size: 1.1rem;
   font-weight: 600;
-  color: #ddd5d1 !important;
+  color: #ffffff !important;
   letter-spacing: -0.02em;
   border-left: 1px solid rgba(255, 255, 255, 0.25);
   padding-left: 1.25rem;
@@ -117,9 +117,9 @@ header.navbar .storefrontLink {
   font-size: 0.9rem;
   font-weight: 600;
   font-family: 'DM Sans', sans-serif;
-  color: #ffffff !important;
-  background: transparent !important;
-  border: 1px solid rgba(255, 255, 255, 0.75);
+  color: #198754 !important;
+  background: #ffffff !important;
+  border: 1px solid #ffffff;
   border-radius: 7px;
   cursor: pointer;
   text-decoration: none;
@@ -129,9 +129,9 @@ header.navbar .storefrontLink {
 
 header.navbar .logoutBtn:hover,
 header.navbar .storefrontLink:hover {
-  background: #ffffff !important;
-  border-color: #ffffff;
-  color: #065c47 !important;
+  background: #e9f5ee !important;
+  border-color: #e9f5ee;
+  color: #146c43 !important;
 }
 
 header.navbar .logoutBtn:active {
@@ -170,6 +170,6 @@ header.navbar .logoutBtn:active {
 }
 
 html body header.navbar {
-  background-color: #065c47 !important;
+  background-color: #198754 !important;
   background-image: none !important;
 }

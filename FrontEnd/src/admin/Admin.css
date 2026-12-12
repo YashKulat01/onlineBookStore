@@ -1,5 +1,11 @@
 
 .adminLayout {
+  --admin-primary: #198754;
+  --admin-accent: #08775b;
+  --admin-highlight: #d7efe4;
+  --admin-text: #1c392f;
+  --admin-muted: #718078;
+  --admin-border: #e6ede8;
   min-height: 100vh;
   background: #f3f6f3;
 }
@@ -7,8 +13,8 @@
 /* ADMIN NAVBAR */
 
 .adminLayout > header.navbar {
-  background: #065c47 !important;
-  background-color: #065c47 !important;
+  background: var(--admin-primary) !important;
+  background-color: var(--admin-primary) !important;
   color: #ffffff;
   width: 100%;
   height: 72px;
