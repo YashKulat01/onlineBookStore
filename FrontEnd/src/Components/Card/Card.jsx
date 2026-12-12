@@ -9,6 +9,7 @@ export default function Card({
     bookId,
     title = 'Atomic Habits',
     author = 'James Clear',
+    description = '',
     price = 299,
     rating,
     image = 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=500',
@@ -49,6 +50,7 @@ export default function Card({
                 <div className="featured-body">
                     <h3>{title}</h3>
                     <p>{author}</p>
+                    {description && <p className="featured-description">{description}</p>}
                     <div className="featured-meta">
                         <span className="featured-price">₹{price}</span>
                         {rating && <span className="featured-rating" aria-label={`${rating} out of 5 stars`}>★ {rating}</span>}
@@ -70,6 +72,7 @@ export default function Card({
                     <div className="card-body">
                         <h5 className="card-title">{title}</h5>
                         <p className="card-text">{author}</p>
+                        {description && <p className="book-card-description">{description}</p>}
                         <div className="book-card-meta">
                             <span className="book-price">₹{price}</span>
                             {rating && <span className="book-rating" aria-label={`${rating} out of 5 stars`}>★ {rating}</span>}
@@ -91,6 +94,7 @@ export default function Card({
                     <div className="card-body">
                         <h5 className="card-title">{title}</h5>
                         <p className="card-text">{author}</p>
+                        {description && <p className="card-description">{description}</p>}
                         <h5>₹{price}</h5>
                         {rating && <h6>★ {rating}</h6>}
                     </div>

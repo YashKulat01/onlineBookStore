@@ -38,6 +38,7 @@ export default function HomeCard() {
                                 key={book.bookId}
                                 title={book.bookTitle}
                                 author={book.bookAuthor}
+                                description={book.bookDescription}
                                 price={book.bookPrice}
                                 image={getImageUrl(book.bookImage)}
                                 variant="featured"

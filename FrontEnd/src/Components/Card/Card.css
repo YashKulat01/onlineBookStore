@@ -71,6 +71,31 @@
     font-size: 11px;
 }
 
+.book-card-description,
+.featured-description,
+.card-description {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    color: #687872;
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+.book-card-description {
+    margin: 0 0 10px;
+}
+
+.featured-description {
+    margin: 0 0 12px;
+}
+
+.card-description {
+    margin: 0 0 10px;
+}
+
 .book-card-meta {
     display: flex;
     align-items: center;
@@ -164,6 +189,13 @@
     margin: 0 0 10px;
     color: #8a9691;
     font-size: 12px;
+}
+
+.featured-body .featured-description {
+    margin: 0 0 12px;
+    color: #687872;
+    font-size: 11px;
+    line-height: 1.45;
 }
 
 .featured-meta {

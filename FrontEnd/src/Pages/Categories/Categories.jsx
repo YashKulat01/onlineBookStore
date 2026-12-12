@@ -70,6 +70,7 @@ export default function Categories() {
                   bookId={book.bookId}
                   title={book.bookTitle}
                   author={book.bookAuthor}
+                  description={book.bookDescription}
                   price={book.bookPrice}
                   image={getImageUrl(book.bookImage)}
                   inStock={true}
