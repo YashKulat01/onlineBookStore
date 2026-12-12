@@ -44,6 +44,7 @@ export default function NavBar() {
                     <NavLink to="/" end>Home</NavLink>
                     <Link to="/categories">Categories</Link>
                     <Link to="/about">About</Link>
+                    <Link to="/contact">Contact</Link>
                 </div>
             </nav>
         </header>
