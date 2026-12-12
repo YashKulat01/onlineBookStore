@@ -5,6 +5,15 @@ import { api, getErrorMessage, getImageUrl } from '../../api';
 import { useToast } from '../../ToastContext';
 import './Card.css';
 
+const bookImages = import.meta.glob(
+    '/src/assets/Images/*',
+    {
+        eager: true,
+        query: '?url',
+        import: 'default',
+    }
+);
+
 export default function Card({
     bookId,
     title = 'Atomic Habits',
@@ -39,7 +48,10 @@ export default function Card({
         }
     };
 
-    const cover = getImageUrl(image);
+    
+
+    const cover = bookImages[`/src/assets/Images/${bookId}.jpg`] ||
+    getImageUrl(image);
 
     if (variant === 'featured') {
         return (
