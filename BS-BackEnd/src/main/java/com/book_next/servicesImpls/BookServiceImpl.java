@@ -4,11 +4,14 @@
 package com.book_next.servicesImpls;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.book_next.dtos.BookDTO;
 import com.book_next.entities.Book;
@@ -54,14 +57,42 @@ public class BookServiceImpl implements BookService {
 
 		Book book = modelMapper.map(bookDTO, Book.class);
 
+		Optional<Book> bookWithIsbn = bookRepository.findByBookIsbn(bookDTO.getBookIsbn());
+		Optional<Book> bookWithTitle = bookRepository.findByBookTitle(bookDTO.getBookTitle());
+
+		if (bookWithIsbn.isPresent() && bookWithTitle.isPresent()
+				&& !bookWithIsbn.get().getBookId().equals(bookWithTitle.get().getBookId())) {
+			throw new ResponseStatusException(HttpStatus.CONFLICT,
+					"A book with this title or ISBN already exists.");
+		}
+
+		Optional<Book> existingBook = bookWithIsbn.isPresent() ? bookWithIsbn : bookWithTitle;
+		if (existingBook.isPresent() && !existingBook.get().isDeleted()) {
+			throw new ResponseStatusException(HttpStatus.CONFLICT,
+					"A book with this title or ISBN already exists.");
+		}
+
 		Category bookCategory = bookCategoryRepository.findByBookCategory(bookDTO.getBookCategory())
 				.orElseThrow(() -> new NotFoundException("Book category not found !!"));
 		
 		book.setCategory(bookCategory);
 
+		if (existingBook.isPresent()) {
+			Book removedBook = existingBook.get();
+			removedBook.setBookTitle(book.getBookTitle());
+			removedBook.setBookAuthor(book.getBookAuthor());
+			removedBook.setBookPublisher(book.getBookPublisher());
+			removedBook.setBookIsbn(book.getBookIsbn());
+			removedBook.setBookDescription(book.getBookDescription());
+			removedBook.setBookPrice(book.getBookPrice());
+			removedBook.setCategory(bookCategory);
+			book = removedBook;
+		}
+
 		String imgName = fileService.uploadFile(image, path);
 		
 		book.setBookImage(imgName);
+		book.setDeleted(false);
 		
 		Book savedBook = bookRepository.save(book);
 

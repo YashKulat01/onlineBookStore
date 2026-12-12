@@ -21,6 +21,10 @@ public interface BookRepository extends JpaRepository<Book, Integer>{
 	List<Book> findByCategory_BookCategoryAndDeletedFalse(BookCategory bookCategory);
 	
 	Optional<Book> findByBookTitleAndDeletedFalse(String bookTitle);
+
+	Optional<Book> findByBookTitle(String bookTitle);
+
+	Optional<Book> findByBookIsbn(String bookIsbn);
 	
 	List<Book> findByDeletedFalse();
 }

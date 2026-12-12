@@ -17,7 +17,8 @@ export function getErrorMessage(error, fallback) {
 export function getImageUrl(path) {
   if (!path) return "";
   if (/^(https?:)?\/\//i.test(path) || path.startsWith("data:")) return path;
-  const cleanPath = path.replace(/\\/g, "/").replace(/^\/+/, "");
+  let cleanPath = path.replace(/\\/g, "/").replace(/^\/+/, "");
+  if (!cleanPath.includes("/")) cleanPath = `uploads/books/${cleanPath}`;
   const root = api.defaults.baseURL.replace(/\/+$/, "");
   return `${root}/${cleanPath}`;
 }
