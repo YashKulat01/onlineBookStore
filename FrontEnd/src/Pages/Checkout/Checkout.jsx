@@ -176,10 +176,12 @@ export default function Checkout() {
     const form = event.currentTarget
     const values = Object.fromEntries(new FormData(form))
     const phone = String(values.phone || '').trim()
-    const zipCode = Number(values.zipCode)
+    const zipCodeValue = String(values.zipCode || '').trim()
+    const zipCode = Number(zipCodeValue)
     const requiredAddressFields = ['firstName', 'lastName', 'email', 'street', 'city', 'state', 'country']
     if (requiredAddressFields.some((field) => !String(values[field] || '').trim())
       || !/^\d{10}$/.test(phone)
+      || !/^\d{6,10}$/.test(zipCodeValue)
       || !Number.isSafeInteger(zipCode)
       || zipCode < 1
       || zipCode > 2147483647) {
@@ -337,15 +339,15 @@ export default function Checkout() {
             <div className="checkout-section">
               <h2>Shipping Address</h2>
               <div className="form-grid">
-                <label><span>First Name</span><input name="firstName" required autoComplete="given-name" /></label>
-                <label><span>Last Name</span><input name="lastName" required autoComplete="family-name" /></label>
-                <label><span>Email</span><input name="email" type="email" required defaultValue={user.email || ''} autoComplete="email" /></label>
-                <label><span>Phone</span><input name="phone" type="tel" inputMode="numeric" pattern="[0-9]{10}" maxLength="10" required autoComplete="tel" /></label>
-                <label className="full-field"><span>Street</span><input name="street" required autoComplete="street-address" /></label>
-                <label><span>City</span><input name="city" required autoComplete="address-level2" /></label>
-                <label><span>State</span><input name="state" required autoComplete="address-level1" /></label>
-                <label><span>Zipcode</span><input name="zipCode" type="number" min="1" step="1" required autoComplete="postal-code" /></label>
-                <label><span>Country</span><select name="country" defaultValue="India"><option>India</option><option>United States</option><option>United Kingdom</option></select></label>
+                <label><span>First Name</span><input name="firstName" required minLength="2" maxLength="80" pattern=".*\S.*" title="Enter a first name with at least one non-space character." autoComplete="given-name" /></label>
+                <label><span>Last Name</span><input name="lastName" required minLength="2" maxLength="80" pattern=".*\S.*" title="Enter a last name with at least one non-space character." autoComplete="family-name" /></label>
+                <label><span>Email</span><input name="email" type="email" required maxLength="254" defaultValue={user.email || ''} autoComplete="email" /></label>
+                <label><span>Phone</span><input name="phone" type="tel" inputMode="numeric" pattern="[0-9]{10}" maxLength="10" title="Enter a 10-digit phone number." required autoComplete="tel" /></label>
+                <label className="full-field"><span>Street</span><input name="street" required maxLength="200" pattern=".*\S.*" title="Enter a street address with at least one non-space character." autoComplete="street-address" /></label>
+                <label><span>City</span><input name="city" required maxLength="100" pattern=".*\S.*" title="Enter a city with at least one non-space character." autoComplete="address-level2" /></label>
+                <label><span>State</span><input name="state" required maxLength="100" pattern=".*\S.*" title="Enter a state with at least one non-space character." autoComplete="address-level1" /></label>
+                <label><span>Zipcode</span><input name="zipCode" type="text" inputMode="numeric" pattern="[0-9]{6,10}" maxLength="10" title="Enter a 6 to 10 digit postal code." required autoComplete="postal-code" /></label>
+                <label><span>Country</span><input name="country" type="text" required maxLength="80" pattern=".*\S.*" title="Enter a country with at least one non-space character." autoComplete="country-name" /></label>
               </div>
             </div>
           )}

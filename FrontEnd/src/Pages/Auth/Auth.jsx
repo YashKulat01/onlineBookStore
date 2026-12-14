@@ -102,7 +102,17 @@ export default function Auth({ mode = 'login' }) {
                         {!isLogin && (
                             <label>
                                 <span>Full Name</span>
-                                <input type="text" name="name" placeholder="Enter your name" required />
+                                <input
+                                    type="text"
+                                    name="name"
+                                    placeholder="Enter your name"
+                                    autoComplete="name"
+                                    minLength={2}
+                                    maxLength={100}
+                                    pattern=".*\S.*"
+                                    title="Enter a name with at least one non-space character."
+                                    required
+                                />
                             </label>
                         )}
 
@@ -117,6 +127,7 @@ export default function Auth({ mode = 'login' }) {
                                     inputMode="numeric"
                                     pattern="[0-9]{10}"
                                     maxLength={10}
+                                    title="Enter a 10-digit phone number."
                                     required
                                 />
                             </label>
@@ -124,7 +135,14 @@ export default function Auth({ mode = 'login' }) {
 
                         <label>
                             <span>Email Address</span>
-                            <input type="email" name="email" placeholder="Enter your email" required />
+                            <input
+                                type="email"
+                                name="email"
+                                placeholder="Enter your email"
+                                autoComplete="email"
+                                maxLength={254}
+                                required
+                            />
                         </label>
 
                         <label>
@@ -135,6 +153,7 @@ export default function Auth({ mode = 'login' }) {
                                     name="password"
                                     placeholder="Enter your password"
                                     minLength={6}
+                                    autoComplete={isLogin ? 'current-password' : 'new-password'}
                                     required
                                 />
                                 <button
@@ -146,16 +165,6 @@ export default function Auth({ mode = 'login' }) {
                                 </button>
                             </div>
                         </label>
-
-                        {isLogin && (
-                            <div className="auth-options">
-                                <label className="remember-option">
-                                    <input type="checkbox" name="remember" />
-                                    <span>Remember me</span>
-                                </label>
-                                <button type="button" className="forgot-button">Forgot Password?</button>
-                            </div>
-                        )}
 
                         <button type="submit" className="auth-submit" disabled={loading}>
                             {loading ? 'Please wait...' : isLogin ? 'Login' : 'Create Account'}

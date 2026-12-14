@@ -41,6 +41,20 @@ export default function AddBook() {
 
     const form = event.currentTarget;
     const data = new FormData(form);
+        const requiredFields = ["bookTitle", "bookAuthor", "bookPublisher", "bookCategory", "bookIsbn", "bookDescription"];
+        if (requiredFields.some((field) => !String(data.get(field) || "").trim())) {
+          setError("Complete every book detail before adding the book.");
+          return;
+        }
+        if (!image || !image.type.startsWith("image/")) {
+          setError("Choose a valid image file for the book cover.");
+          return;
+        }
+        const bookPrice = Number(data.get("bookPrice"));
+        if (!Number.isFinite(bookPrice) || bookPrice <= 0) {
+          setError("Enter a valid price greater than zero.");
+          return;
+        }
     const bookDTO = {
       bookTitle: data.get("bookTitle").trim(),
       bookAuthor: data.get("bookAuthor").trim(),
@@ -48,7 +62,7 @@ export default function AddBook() {
       bookCategory: data.get("bookCategory"),
       bookIsbn: data.get("bookIsbn").trim(),
       bookDescription: data.get("bookDescription").trim(),
-      bookPrice: Number(data.get("bookPrice")),
+      bookPrice,
     };
     const payload = new FormData();
     payload.append("bookDTO", new Blob([JSON.stringify(bookDTO)], { type: "application/json" }));
@@ -76,17 +90,17 @@ export default function AddBook() {
       </header>
       <form className="bookForm" onSubmit={handleSubmit}>
         <div className="bookCoverField">
-          <label htmlFor="bookImage">Cover image</label>
+          <label htmlFor="bookImage">Cover image <span aria-hidden="true">*</span></label>
           <label className="bookImagePicker" htmlFor="bookImage">
             {image ? image.name : "Choose a cover image"}
           </label>
-          <input id="bookImage" type="file" accept="image/*" hidden onChange={(event) => setImage(event.target.files?.[0] || null)} />
+          <input id="bookImage" type="file" accept="image/*" aria-required="true" hidden onChange={(event) => setImage(event.target.files?.[0] || null)} />
         </div>
         <div className="bookFormFields">
-          <label>Book title <span aria-hidden="true">*</span><input name="bookTitle" type="text" required maxLength="160" placeholder="e.g. The Midnight Library" /></label>
-          <label>Author <span aria-hidden="true">*</span><input name="bookAuthor" type="text" required maxLength="120" placeholder="Author name" /></label>
-          <label>Publisher<input name="bookPublisher" type="text" maxLength="120" placeholder="Publisher name" /></label>
-          <label>ISBN<input name="bookIsbn" type="text" maxLength="32" placeholder="ISBN (optional)" /></label>
+          <label>Book title <span aria-hidden="true">*</span><input name="bookTitle" type="text" required maxLength="160" pattern=".*\S.*" title="Enter a title with at least one non-space character." placeholder="e.g. The Midnight Library" /></label>
+          <label>Author <span aria-hidden="true">*</span><input name="bookAuthor" type="text" required maxLength="120" pattern=".*\S.*" title="Enter an author with at least one non-space character." placeholder="Author name" /></label>
+          <label>Publisher <span aria-hidden="true">*</span><input name="bookPublisher" type="text" required maxLength="120" pattern=".*\S.*" title="Enter a publisher name with at least one non-space character." placeholder="Publisher name" /></label>
+          <label>ISBN <span aria-hidden="true">*</span><input name="bookIsbn" type="text" required maxLength="32" pattern=".*\S.*" title="Enter an ISBN with at least one non-space character." placeholder="ISBN" /></label>
           <label>
             Category <span aria-hidden="true">*</span>
             <select name="bookCategory" defaultValue="" required>
@@ -95,7 +109,7 @@ export default function AddBook() {
             </select>
           </label>
           <label>Price (₹) <span aria-hidden="true">*</span><input name="bookPrice" type="number" min="0.01" step="0.01" required placeholder="299.00" /></label>
-          <label className="bookDescriptionField">Description<textarea name="bookDescription" rows="4" maxLength="2000" placeholder="A short description of the book" /></label>
+          <label className="bookDescriptionField">Description <span aria-hidden="true">*</span><textarea name="bookDescription" rows="4" required maxLength="2000" placeholder="A short description of the book" /></label>
         </div>
         {error && <p className="adminFormMessage error" role="alert">{error}</p>}
         <button className="adminPrimaryButton" type="submit" disabled={loading}>{loading ? "Adding book..." : "Add book"}</button>
